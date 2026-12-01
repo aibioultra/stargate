@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>수강신청 현황 · 관리자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--navy:#1B2452;--ink:#121838;--blue:#1F5CC4;--cyan:#27B9CF;--sky:#EAF1FB;--paper:#fff;--line:#DCE4F1;--muted:#586487;--bg:#F5F8FD;--warn:#B4461F;--warn-bg:#FDF1EC;
+  --f:"Noto Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.hd{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd img{height:28px}
+.hd .t{font-weight:700;font-size:15px}
+.hd .t small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--cyan);font-weight:500}
+.hd .who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:13px;color:#C9D3F0}
+.hd .who b{color:#fff}
+main{max-width:1200px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+.btn{appearance:none;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.cy{background:var(--cyan);color:var(--navy)}
+.btn.ln{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.hd .btn.ln{border-color:rgba(255,255,255,.35);color:#fff;padding:7px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+/* login */
+.login{max-width:420px;margin:40px auto}
+.login h1{font-size:24px;margin:0 0 6px;letter-spacing:-.03em}
+.login p.d{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.6}
+label.f{display:block;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--muted)}
+label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+label.f input:focus,label.f select:focus{outline:none;border-color:var(--blue)}
+.msg{min-height:20px;font-size:13px;color:var(--warn);margin:4px 0 12px}
+.notice{background:var(--warn-bg);border:1px solid #F2C7B6;color:#6E2E14;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:18px}
+.notice b{color:var(--warn)}
+/* dashboard */
+.top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:24px;letter-spacing:-.03em}
+.top .asof{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.top .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--blue)}
+.stat .v{font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.stat .v small{font-size:14px;font-weight:700;margin-left:3px;color:var(--muted)}
+.byuniv{margin-bottom:16px;overflow-x:auto}
+.byuniv table{min-width:560px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input,.tools select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;min-width:0}
+.tools input{flex:1 1 220px}
+.tools .cnt{font-size:13px;color:var(--muted);margin-left:auto}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--sky);font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0}
+tbody tr:hover{background:#FAFCFF}
+td.n{font-family:var(--mono);color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sky);color:var(--blue)}
+.tag.dev{background:#E6F7FA;color:#127C8C}
+.tag.late{background:var(--warn-bg);color:var(--warn)}
+.tag.ed{background:#F1F2F6;color:var(--muted)}
+.mask td.pi{filter:blur(4px)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.foot{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top .act{margin-left:0}}
+@media print{header .who,.tools,.top .act{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <img src="../../assets/logo-white.png" alt="ULTRA ANCHOR">
+  <div class="t"><small>ADMIN · ENROLLMENT</small>워케이션챌린지② 수강신청 현황</div>
+  <div class="who" id="who" hidden></div>
+</div></header>
+<main id="app"></main>
+
+<script>
+/* ───────── 설정 ─────────
+ * SCRIPT_URL: 응답 시트에 설치한 Apps Script 웹 앱 주소(…/exec). 비어 있으면 '설치 전' 안내가 나옵니다.
+ * 데이터는 이 페이지에 저장되지 않습니다. 로그인할 때마다 서버에서 권한 범위만큼만 받아 옵니다.
+ */
+const SCRIPT_URL = '';
+const IDLE_MIN = 20;                 // 이 시간 동안 조작이 없으면 자동 로그아웃
+const ACCOUNT_OPTIONS = [['master', '사업단(전체)'], ['dku', '단국대학교'], ['konyang', '건양대학교'], ['kmu', '계명대학교'], ['ajou', '아주대학교'], ['yuhan', '유한대학교']];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} }, del: k => { try { sessionStorage.removeItem(k); } catch (e) {} } };
+const DEMO = new URLSearchParams(location.search).has('demo');
+let S = { token: ss.get('ua_tok'), account: ss.get('ua_acct'), scope: ss.get('ua_scope'), rows: [], asOf: '', q: '', course: '', univ: '', mask: false };
+
+async function api(body) {
+  if (DEMO) return demoApi(body);
+  const r = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(body), redirect: 'follow', cache: 'no-store' });
+  return r.json();
+}
+
+/* ───────── 로그인 ───────── */
+function viewLogin(msg) {
+  $('#who').hidden = true;
+  $('#app').innerHTML = `<div class="login card">
+    <h1>관리자 로그인</h1>
+    <p class="d">참여대학 담당자와 사업단 운영진만 이용할 수 있습니다. 대학 계정은 소속 대학 학생의 신청 내역만 볼 수 있습니다.</p>
+    ${!SCRIPT_URL && !DEMO ? `<div class="notice"><b>설치 전입니다.</b> 응답 시트에 Apps Script를 설치하고 웹 앱 주소를 이 페이지의 SCRIPT_URL에 넣으면 로그인할 수 있습니다.</div>` : ''}
+    <form id="lf" autocomplete="off" style="margin-top:14px">
+      <label class="f">계정<select name="id" required><option value="">선택</option>${ACCOUNT_OPTIONS.map(([v, n]) => `<option value="${v}">${n} (${v})</option>`).join('')}</select></label>
+      <label class="f">비밀번호<input name="pw" type="password" autocomplete="current-password" required></label>
+      <div class="msg" id="lmsg">${esc(msg || '')}</div>
+      <button class="btn" style="width:100%" ${!SCRIPT_URL && !DEMO ? 'disabled' : ''}>로그인</button>
+    </form>
+    <div class="notice">이 화면의 명단은 <b>개인정보</b>입니다. 수강 확인·학점 처리 목적으로만 쓰고, 화면 캡처·외부 공유·메신저 전송을 하지 마세요. 공용 PC에서는 사용 후 반드시 로그아웃하세요.</div>
+  </div>`;
+  $('#lf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), btn = e.target.querySelector('button');
+    btn.disabled = true; $('#lmsg').textContent = '확인 중…';
+    try {
+      const r = await api({ action: 'login', id: f.get('id'), pw: f.get('pw') });
+      if (!r.ok) { $('#lmsg').textContent = r.message || '로그인하지 못했습니다.'; btn.disabled = false; return; }
+      S.token = r.token; S.account = r.account; S.scope = r.scope;
+      ss.set('ua_tok', r.token); ss.set('ua_acct', r.account); ss.set('ua_scope', r.scope);
+      load();
+    } catch (err) { $('#lmsg').textContent = '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'; btn.disabled = false; }
+  });
+}
+
+function logout(msg) {
+  if (S.token && !DEMO) api({ action: 'logout', token: S.token }).catch(() => {});
+  ['ua_tok', 'ua_acct', 'ua_scope'].forEach(ss.del);
+  S = { token: null, account: null, scope: null, rows: [], asOf: '', q: '', course: '', univ: '', mask: false };
+  viewLogin(msg);
+}
+
+/* ───────── 명단 ───────── */
+async function load() {
+  $('#app').innerHTML = `<div class="card empty">명단을 불러오는 중…</div>`;
+  try {
+    const r = await api({ action: 'list', token: S.token });
+    if (!r.ok) { if (r.error === 'SESSION') return logout(r.message); $('#app').innerHTML = `<div class="card empty">${esc(r.message || r.error)}</div>`; return; }
+    S.rows = r.rows || []; S.asOf = r.asOf; S.account = r.account; S.scope = r.scope;
+    viewList();
+  } catch (err) { $('#app').innerHTML = `<div class="card empty">서버에 연결하지 못했습니다. <button class="btn ln" onclick="load()">다시 시도</button></div>`; }
+}
+
+const isDev = c => /의료기기/.test(c || '');
+function filtered() {
+  const q = S.q.trim().toLowerCase();
+  return S.rows.filter(r => (!S.course || (S.course === 'device') === isDev(r.course))
+    && (!S.univ || r.univ === S.univ)
+    && (!q || [r.name, r.sid, r.major, r.univ].some(x => String(x || '').toLowerCase().includes(q))));
+}
+
+function viewList() {
+  $('#who').hidden = false;
+  $('#who').innerHTML = `<span><b>${esc(S.account)}</b> 계정</span><button class="btn ln" id="lo">로그아웃</button>`;
+  $('#lo').onclick = () => logout('로그아웃했습니다.');
+  const all = S.rows, isAll = S.scope === 'all';
+  const ph = all.filter(r => !isDev(r.course)).length, dv = all.filter(r => isDev(r.course)).length;
+  const late = all.filter(r => r.late).length;
+  const univs = [...new Set(all.map(r => r.univ))].sort();
+  const byU = univs.map(u => { const g = all.filter(r => r.univ === u); return [u, g.length, g.filter(r => !isDev(r.course)).length, g.filter(r => isDev(r.course)).length]; });
+  $('#app').innerHTML = `
+  <div class="top">
+    <div><h1>${isAll ? '전체 참여대학' : esc(S.scope)} 수강신청 명단</h1><div class="asof">조회 시각 ${esc(S.asOf)} · 수강신청 마감 2026.12.2.(수) 23:59</div></div>
+    <div class="act"><button class="btn ln" id="rf">새로고침</button><button class="btn ln" id="mk">${S.mask ? '개인정보 보이기' : '개인정보 가리기'}</button><button class="btn cy" id="dl">CSV 내려받기</button></div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><div class="k">TOTAL</div><div class="v">${all.length}<small>명</small></div></div>
+    <div class="card stat"><div class="k">AI제약바이오 ②</div><div class="v">${ph}<small>명</small></div></div>
+    <div class="card stat"><div class="k">AI의료기기 ②</div><div class="v">${dv}<small>명</small></div></div>
+    <div class="card stat"><div class="k">마감 후 접수</div><div class="v">${late}<small>명</small></div></div>
+  </div>
+  ${isAll ? `<div class="tw byuniv"><table><thead><tr><th>대학</th><th>합계</th><th>AI제약바이오</th><th>AI의료기기</th></tr></thead><tbody>${byU.map(([u, t, p, d]) => `<tr><td>${esc(u)}</td><td><b>${t}</b></td><td>${p}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <div class="tools">
+    <input id="q" type="search" placeholder="이름·학번·학과 검색" value="${esc(S.q)}" autocomplete="off">
+    <select id="fc"><option value="">교과목 전체</option><option value="pharma"${S.course === 'pharma' ? ' selected' : ''}>AI제약바이오워케이션챌린지②</option><option value="device"${S.course === 'device' ? ' selected' : ''}>AI의료기기워케이션챌린지②</option></select>
+    ${isAll ? `<select id="fu"><option value="">대학 전체</option>${univs.map(u => `<option${S.univ === u ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select>` : ''}
+    <span class="cnt" id="cnt"></span>
+  </div>
+  <div class="tw${S.mask ? ' mask' : ''}" id="tw"></div>
+  <p class="foot">· 같은 학생이 정보를 수정한 경우 최신 정보로 한 줄만 표시하고, 수정 시각을 함께 보여 줍니다.<br>· 이 명단은 리크루트 라인에서 학생이 직접 입력한 정보입니다. 학번·소속이 학사 정보와 다르면 학생에게 확인해 주세요.<br>· 내려받은 파일은 학점 처리 후 삭제하고, 다른 사람에게 전달하지 마세요. 조회·다운로드 기록은 서버에 남습니다.</p>`;
+  drawTable();
+  $('#q').oninput = e => { S.q = e.target.value; drawTable(); };
+  $('#fc').onchange = e => { S.course = e.target.value; drawTable(); };
+  if ($('#fu')) $('#fu').onchange = e => { S.univ = e.target.value; drawTable(); };
+  $('#rf').onclick = load;
+  $('#mk').onclick = () => { S.mask = !S.mask; viewList(); };
+  $('#dl').onclick = downloadCsv;
+}
+
+function drawTable() {
+  const rows = filtered();
+  $('#cnt').textContent = `${rows.length}명 표시`;
+  $('#tw').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>신청일시</th><th>대학</th><th>이름</th><th>학번</th><th>학과</th><th>학년</th><th>교과목</th><th>목표 트랙</th><th>비고</th></tr></thead><tbody>${
+    rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td class="n">${esc(r.applied)}</td><td>${esc(r.univ)}</td><td class="pi"><b>${esc(r.name)}</b></td><td class="pi">${esc(r.sid)}</td><td>${esc(r.major)}</td><td>${esc(r.grade)}</td><td><span class="tag${isDev(r.course) ? ' dev' : ''}">${isDev(r.course) ? 'AI의료기기②' : 'AI제약바이오②'}</span></td><td>${esc(r.track)}</td><td>${r.late ? '<span class="tag late">마감 후</span> ' : ''}${r.updated ? `<span class="tag ed">수정 ${esc(r.updated.slice(5))}</span>` : ''}</td></tr>`).join('')
+  }</tbody></table>` : `<div class="empty">${S.rows.length ? '조건에 맞는 신청자가 없습니다.' : '아직 수강신청한 학생이 없습니다.'}</div>`;
+}
+
+function downloadCsv() {
+  if (!confirmBox()) return;
+  const rows = filtered();
+  const head = ['번호', '신청일시', '대학', '이름', '학번', '학과', '학년', '교과목', '목표 트랙', '마감 후 접수', '정보 수정 시각'];
+  const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const csv = '﻿' + [head, ...rows.map((r, i) => [i + 1, r.applied, r.univ, r.name, r.sid, r.major, r.grade, r.course, r.track, r.late ? '예' : '', r.updated])].map(a => a.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `워케이션챌린지2_수강신청_${S.scope === 'all' ? '전체' : S.scope}_${(S.asOf || '').slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  if (!DEMO) api({ action: 'log', token: S.token, what: `CSV 다운로드 ${rows.length}명` }).catch(() => {});
+}
+function confirmBox() {
+  return window.confirm('개인정보가 담긴 파일을 내려받습니다.\n학점 처리 목적으로만 사용하고, 처리 후 삭제해 주세요.\n계속할까요?');
+}
+
+/* ───────── 자동 로그아웃 ───────── */
+let idleT;
+function wake() { clearTimeout(idleT); if (S.token) idleT = setTimeout(() => logout(`${IDLE_MIN}분 동안 사용하지 않아 로그아웃했습니다.`), IDLE_MIN * 60000); }
+['click', 'keydown', 'mousemove', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
+
+/* ───────── 미리보기(?demo) — 가짜 데이터 ───────── */
+function demoApi(b) {
+  if (b.action === 'login') return Promise.resolve(b.pw === 'demo' ? { ok: true, token: 'demo', account: b.id === 'master' ? '사업단(전체)' : (ACCOUNT_OPTIONS.find(x => x[0] === b.id) || [])[1], scope: b.id === 'master' ? 'all' : (ACCOUNT_OPTIONS.find(x => x[0] === b.id) || [])[1] } : { ok: false, message: '미리보기 비밀번호는 demo 입니다.' });
+  const U = ['단국대학교', '건양대학교', '계명대학교', '아주대학교', '유한대학교'];
+  const rows = Array.from({ length: 23 }, (_, i) => ({ name: `예시학생${i + 1}`, univ: U[i % 5], sid: String(20240000 + i * 37), major: ['제약공학과', '의공학과', '생명과학과', '약학과'][i % 4], grade: `${(i % 4) + 1}학년`, course: i % 3 ? 'AI제약바이오워케이션챌린지②' : 'AI의료기기워케이션챌린지②', track: i % 3 ? 'T1 제약·바이오 품질·제조' : 'T5 의료기기 연구개발', applied: `2026-11-${String(24 + (i % 7)).padStart(2, '0')} 1${i % 10}:0${i % 6}`, updated: i % 7 === 0 ? '2026-12-01 09:10' : '', late: false }));
+  return Promise.resolve({ ok: true, account: S.account, scope: S.scope, asOf: '2026-12-01 10:00', rows: S.scope === 'all' ? rows : rows.filter(r => r.univ === S.scope) });
+}
+
+if (S.token) { load(); wake(); } else viewLogin();
+</script>
+</body>
+</html>
