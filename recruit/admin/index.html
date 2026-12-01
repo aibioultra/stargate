@@ -47,7 +47,10 @@ label.f input:focus,label.f select:focus{outline:none;border-color:var(--blue)}
 .stat .v{font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
 .stat .v small{font-size:14px;font-weight:700;margin-left:3px;color:var(--muted)}
 .byuniv{margin-bottom:16px;overflow-x:auto}
-.byuniv table{min-width:560px}
+.byuniv table{min-width:680px}
+.byuniv th.grp{text-align:center;border-bottom:1px solid var(--line);color:var(--ink)}
+.byuniv .sep{border-left:1px solid var(--line)}
+.byuniv tr.sum td{background:var(--sky);font-weight:700}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .tools input,.tools select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;min-width:0}
 .tools input{flex:1 1 220px}
@@ -159,9 +162,11 @@ function viewList() {
   $('#lo').onclick = () => logout('로그아웃했습니다.');
   const all = S.rows, isAll = S.scope === 'all';
   const ph = all.filter(r => !isDev(r.course)).length, dv = all.filter(r => isDev(r.course)).length;
-  const nc = all.filter(r => r.credit === '비교과').length;
+  const nc = all.filter(r => r.credit === '비교과').length, cr = all.length - nc;
+  const cnt = (g, credit, dev) => g.filter(r => ((r.credit === '비교과') === (credit === '비교과')) && isDev(r.course) === dev).length;
+  const cellRow = (label, g, bold) => `<tr${bold ? ' class="sum"' : ''}><td>${esc(label)}</td><td>${cnt(g, '교과', false)}</td><td>${cnt(g, '교과', true)}</td><td class="sep"><b>${g.filter(r => r.credit !== '비교과').length}</b></td><td>${cnt(g, '비교과', false)}</td><td>${cnt(g, '비교과', true)}</td><td class="sep"><b>${g.filter(r => r.credit === '비교과').length}</b></td><td class="sep"><b>${g.length}</b></td></tr>`;
   const univs = [...new Set(all.map(r => r.univ))].sort();
-  const byU = univs.map(u => { const g = all.filter(r => r.univ === u); return [u, g.length, g.filter(r => !isDev(r.course)).length, g.filter(r => isDev(r.course)).length, g.filter(r => r.credit === '비교과').length]; });
+
   $('#app').innerHTML = `
   <div class="top">
     <div><h1>${isAll ? '전체 참여대학' : esc(S.scope)} 수강신청 명단</h1><div class="asof">조회 시각 ${esc(S.asOf)} · 수강신청 마감 2026.12.2.(수) 23:59</div></div>
@@ -169,11 +174,11 @@ function viewList() {
   </div>
   <div class="stats">
     <div class="card stat"><div class="k">TOTAL</div><div class="v">${all.length}<small>명</small></div></div>
-    <div class="card stat"><div class="k">AI제약바이오 ②</div><div class="v">${ph}<small>명</small></div></div>
-    <div class="card stat"><div class="k">AI의료기기 ②</div><div class="v">${dv}<small>명</small></div></div>
-    <div class="card stat"><div class="k">비교과 참여</div><div class="v">${nc}<small>명</small></div></div>
+    <div class="card stat"><div class="k">교과 (2학점)</div><div class="v">${cr}<small>명</small></div></div>
+    <div class="card stat"><div class="k">비교과</div><div class="v">${nc}<small>명</small></div></div>
+    <div class="card stat"><div class="k">트랙 (제약바이오 · 의료기기)</div><div class="v">${ph}<small>명</small> · ${dv}<small>명</small></div></div>
   </div>
-  ${isAll ? `<div class="tw byuniv"><table><thead><tr><th>대학</th><th>합계</th><th>AI제약바이오</th><th>AI의료기기</th><th>그중 비교과</th></tr></thead><tbody>${byU.map(([u, t, p, d, n]) => `<tr><td>${esc(u)}</td><td><b>${t}</b></td><td>${p}</td><td>${d}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${isAll ? `<div class="tw byuniv"><table><thead><tr><th rowspan="2">대학</th><th colspan="3" class="grp">교과 (2학점)</th><th colspan="3" class="grp">비교과</th><th rowspan="2" class="sep">합계</th></tr><tr><th>AI제약바이오</th><th>AI의료기기</th><th class="sep">소계</th><th>AI제약바이오</th><th>AI의료기기</th><th class="sep">소계</th></tr></thead><tbody>${univs.map(u => cellRow(u, all.filter(r => r.univ === u))).join('')}${cellRow('합계', all, true)}</tbody></table></div>` : ''}
   <div class="tools">
     <input id="q" type="search" placeholder="이름·학번·학과 검색" value="${esc(S.q)}" autocomplete="off">
     <select id="fc"><option value="">교과목 전체</option><option value="pharma"${S.course === 'pharma' ? ' selected' : ''}>AI제약바이오워케이션챌린지②</option><option value="device"${S.course === 'device' ? ' selected' : ''}>AI의료기기워케이션챌린지②</option></select>
