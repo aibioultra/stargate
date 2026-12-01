@@ -1037,7 +1037,7 @@ function vBoard() {
     <div class="hero-t">
       <p class="hero-k">ULTRA ANCHOR · STARGATE RECRUIT LINE</p>
       ${wait ? `<h1>${esc(p.name)} 크루,<br><em>수강신청</em>이 ${FORM || p.sample ? '접수되었습니다' : '저장되었습니다'}</h1>
-      <p>신청한 교과목은 ${esc(COURSE_NAME[courseOf(p)])}(2학점)입니다. 12월 21일(월) 계절학기가 시작되면 GATE 01 지역탐사부터 시작할 수 있습니다.</p>
+      <p>${p.credit === '비교과' ? `${esc(COURSE_NAME[courseOf(p)].replace(/워케이션챌린지②$/, ''))} 트랙에 비교과로 참여합니다(학점 미인정).` : `신청한 교과목은 ${esc(COURSE_NAME[courseOf(p)])}(2학점)입니다.`} 12월 21일(월) 계절학기가 시작되면 GATE 01 지역탐사부터 시작할 수 있습니다.</p>
       <div class="wait"><span><b>GATE OPEN D-${dl}</b> · 12.21(월) 00:00</span><span>수강신청 ${applyOpen() ? '12.2(수)까지 정보를 수정할 수 있습니다' : '기간이 끝났습니다(12.2 마감)'}${FORM || p.sample ? '' : ' · 시안: 아직 사업단으로 전송되지 않고 이 브라우저에만 저장됩니다'}</span></div>
       <div class="row hero-cta"><button class="btn cta" type="button" data-go="syllabus">강의계획서 보기 ${ICON.arrow}</button><button class="btn ghost-d" type="button" data-act="edit-ticket">수강신청 정보 수정</button></div>`
       : has ? `<h1>${esc(p.name)} 크루,<br>${allDone ? '<em>7개 게이트</em>를 모두 통과했습니다' : `다음은 <em>GATE ${nx.code} ${esc(nx.name)}</em>입니다`}</h1>
@@ -1073,10 +1073,10 @@ function boardForm(p, has) {
       <label class="f"><span>전공</span><input id="b-major" name="major" value="${esc(p.major || '')}" required></label>
       <label class="f"><span>학년</span><select id="b-grade" name="grade" required><option value="">선택</option>${['1학년', '2학년', '3학년', '4학년 이상'].map(g => `<option${p.grade === g ? ' selected' : ''}>${g}</option>`).join('')}</select></label>
       <label class="f"><span>목표 트랙 <em>(①에서 정한 트랙)</em></span><select id="b-track" name="track" required><option value="">선택</option>${Object.keys(TRACKS).map(t => `<option value="${t}"${p.track === t ? ' selected' : ''}>${tname(t)}</option>`).join('')}</select></label>
-      <label class="f"><span>수강 교과목 <em>(2학점)</em></span><select id="b-course" name="course" required><option value="">선택</option>${Object.entries(COURSE_NAME).map(([k, n]) => `<option value="${k}"${(p.course || (has ? courseOf(p) : '')) === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="f"><span>참여 과정 <em>(교과·비교과)</em></span><select id="b-course" name="course" required><option value="">선택</option>${Object.entries(COURSE_NAME).flatMap(([k, n]) => [[k, '교과', `${n} · 교과(2학점)`], [k, '비교과', `${n.replace(/워케이션챌린지②$/, '')} 트랙 · 비교과로 참여`]]).map(([k, c, label]) => `<option value="${k}|${c}"${(p.course || (has ? courseOf(p) : '')) === k && (p.credit || '교과') === c ? ' selected' : ''}>${label}</option>`).join('')}</select></label>
       <label class="f"><span>나의 STAR 유형 <em>(①의 진단 결과 · 선택)</em></span><select id="b-star" name="star"><option value="">아직 모름</option>${Object.entries(STARS).map(([k, v]) => `<option value="${k}"${p.star === k ? ' selected' : ''}>${v.en} · ${v.ko}</option>`).join('')}</select></label>
     </div>
-    <label class="chk"><input type="checkbox" id="b-fee" name="fee"${p.fee || (has && p.consent) ? ' checked' : ''}><span>소속 대학에 따라 <b>계절학기 수강료</b>가 발생할 수 있다는 안내를 확인했습니다. <button class="lnk" type="button" data-act="notice">안내 보기</button></span></label>
+    <label class="chk"><input type="checkbox" id="b-fee" name="fee"${p.fee || (has && p.consent) ? ' checked' : ''}><span>(교과 신청 시) 소속 대학에 따라 <b>계절학기 수강료</b>가 발생할 수 있다는 안내를 확인했습니다. <button class="lnk" type="button" data-act="notice">안내 보기</button></span></label>
     <label class="chk"><input type="checkbox" id="b-consent" name="consent"${p.consent ? ' checked' : ''}><span>수강신청 접수, 과제 제출과 학점 처리를 위해 이름·대학·학번·전공·학년을 사업단이 수집·이용하는 데 동의합니다. (보관: 학기 종료 후 1년, 안) <button class="lnk" type="button" data-act="privacy">자세히</button></span></label>
     <p class="msg warn" id="boardMsg" hidden></p>
     <div class="row"><button class="btn" type="submit">${has ? '탑승권 수정' : applyOpen() ? '수강신청하기' : '탑승권 발급받기'} ${ICON.arrow}</button></div>
@@ -1158,7 +1158,7 @@ function openPrivacy() {
     <p class="note" style="color:var(--ink)">초광역 성장엔진 인재육성사업단은 워케이션챌린지② 수강신청과 과제 운영을 위해 아래와 같이 개인정보를 수집·이용합니다.</p>
     <dl class="pv">
       <dt>목적</dt><dd>수강신청 접수, 과제 제출 확인과 학점 처리, 일정 안내</dd>
-      <dt>항목</dt><dd>이름, 소속 대학, 학번, 전공, 학년, 수강 교과목, 목표 트랙·STAR 유형, 과제 제출 내용</dd>
+      <dt>항목</dt><dd>이름, 소속 대학, 학번, 전공, 학년, 참여 과정(교과·비교과), 목표 트랙·STAR 유형, 과제 제출 내용</dd>
       <dt>보유 기간</dt><dd>학기 종료 후 1년(안)</dd>
       <dt>저장</dt><dd>Google 설문지·스프레드시트(사업단 계정)에 저장하며, 사업단 담당자만 확인합니다. 작성 중인 내용은 이 브라우저에만 저장됩니다.</dd>
       <dt>기업 전달</dt><dd>이력서·자기소개서를 앵커기업에 전달하는 것은 GATE 05에서 따로 동의한 경우에만 진행합니다.</dd>
@@ -1455,7 +1455,7 @@ function renderSide() {
     <div class="tk-h"><img src="${MARK}" alt="ULTRA ANCHOR"><span>${p.sample ? 'SAMPLE CREW' : 'STARGATE BOARDING PASS'}</span></div>
     <div class="tk-b"><div class="tk-top"><div><span class="tk-id">${esc(p.id)}</span><span class="tk-name">${esc(p.name)}</span></div>${CREW_OF[p.star] ? `<button class="port" type="button" data-act="edit-crew" style="--cc:${CREWS[CREW_OF[p.star]].cc}" title="STAR 크루 바꾸기"><img src="${crewImg(CREW_OF[p.star], 'face')}" alt="${esc(STARS[p.star].en)} STAR 크루 ${esc(CREWS[CREW_OF[p.star]].ko)}"></button>` : `<button class="port none" type="button" data-act="edit-crew" title="STAR 크루 고르기">${ICON.star}</button>`}</div>
       ${star ? `<span class="tk-star">${ICON.star5}${esc(star.en)} STAR</span>` : '<span class="tk-star none">STAR 유형 미등록</span>'}
-      <dl class="tk-dl"><dt>교과목</dt><dd>${esc(COURSE_NAME[courseOf(p)])}</dd><dt>소속</dt><dd>${esc(p.univ)} · ${esc(p.major)} ${esc(p.grade)}</dd><dt>목표 트랙</dt><dd>${esc(tname(p.track))}</dd><dt>지원</dt><dd>${S.apps.length ? S.apps.map(id => esc(CO[PMAP[id].co].name)).join(' · ') : '아직 없음'}</dd></dl>
+      <dl class="tk-dl"><dt>참여 과정</dt><dd>${esc(COURSE_NAME[courseOf(p)])} · ${p.credit === '비교과' ? '비교과' : '교과(2학점)'}</dd><dt>소속</dt><dd>${esc(p.univ)} · ${esc(p.major)} ${esc(p.grade)}</dd><dt>목표 트랙</dt><dd>${esc(tname(p.track))}</dd><dt>지원</dt><dd>${S.apps.length ? S.apps.map(id => esc(CO[PMAP[id].co].name)).join(' · ') : '아직 없음'}</dd></dl>
       <div class="rank"><div class="rank-top"><b>${rk.en}</b><span>${esc(rk.ko)} · 별빛 ${x}</span></div><span class="xpbar"><i style="width:${Math.round(rk.pct)}%"></i></span><small>${rk.next ? `${esc(rk.nextName)}까지 별빛 ${rk.next}` : '최고 등급에 도착했습니다'}</small></div>
     </div>
     <div class="perf"></div>
@@ -1493,14 +1493,14 @@ document.addEventListener('submit', async e => {
   const fd = new FormData(e.target), v = k => String(fd.get(k) || '').trim();
   const miss = ['name', 'univ', 'sid', 'major', 'grade', 'track', 'course'].filter(k => !v(k));
   if (miss.length) return showMsg('boardMsg', '빈 칸을 모두 채워 주십시오.');
-  if (!fd.get('fee')) return showMsg('boardMsg', '계절학기 수강료 안내를 확인하고 체크해 주십시오.');
+  if (!fd.get('fee') && String(fd.get('course') || '').split('|')[1] !== '비교과') return showMsg('boardMsg', '계절학기 수강료 안내를 확인하고 체크해 주십시오.');
   if (!fd.get('consent')) return showMsg('boardMsg', '개인정보 수집·이용에 동의해야 수강신청과 과제 제출을 할 수 있습니다.');
   const old = S.profile || {}, isNew = !old.id;
-  S.profile = { id: old.id || genId(), name: v('name'), univ: v('univ'), sid: v('sid'), major: v('major'), grade: v('grade'), track: v('track'), course: v('course'), star: v('star'), fee: true, consent: true, sample: old.sample || false };
+  S.profile = { id: old.id || genId(), name: v('name'), univ: v('univ'), sid: v('sid'), major: v('major'), grade: v('grade'), track: v('track'), course: v('course').split('|')[0], credit: v('course').split('|')[1] || '교과', star: v('star'), fee: true, consent: true, sample: old.sample || false };
   save();
   if (!S.profile.sample) {
     const p = S.profile, step = isNew ? (applyOpen() ? 'S0 수강신청' : 'S0 탑승권 발급(마감 후)') : 'S0 수강신청(정보 수정)';
-    const ok = await send(step, COURSE_NAME[p.course], `교과목: ${COURSE_NAME[p.course]}\n${p.univ} ${p.major} ${p.grade} · 학번 ${p.sid}\n목표 트랙: ${tname(p.track)}${p.star && STARS[p.star] ? `\nSTAR: ${STARS[p.star].en}` : ''}\n계절학기 수강료 안내 확인: 예`);
+    const ok = await send(step, COURSE_NAME[p.course], `교과목: ${COURSE_NAME[p.course]}\n이수 구분: ${p.credit === '비교과' ? '비교과(학점 미인정)' : '교과(2학점)'}\n${p.univ} ${p.major} ${p.grade} · 학번 ${p.sid}\n목표 트랙: ${tname(p.track)}${p.star && STARS[p.star] ? `\nSTAR: ${STARS[p.star].en}` : ''}\n계절학기 수강료 안내 확인: 예`);
     if (!ok) return;
   }
   if (!isNew) { toast('수강신청 정보를 수정했습니다.'); UI.editTicket = false; go('board'); return; }

@@ -159,9 +159,9 @@ function viewList() {
   $('#lo').onclick = () => logout('로그아웃했습니다.');
   const all = S.rows, isAll = S.scope === 'all';
   const ph = all.filter(r => !isDev(r.course)).length, dv = all.filter(r => isDev(r.course)).length;
-  const late = all.filter(r => r.late).length;
+  const nc = all.filter(r => r.credit === '비교과').length;
   const univs = [...new Set(all.map(r => r.univ))].sort();
-  const byU = univs.map(u => { const g = all.filter(r => r.univ === u); return [u, g.length, g.filter(r => !isDev(r.course)).length, g.filter(r => isDev(r.course)).length]; });
+  const byU = univs.map(u => { const g = all.filter(r => r.univ === u); return [u, g.length, g.filter(r => !isDev(r.course)).length, g.filter(r => isDev(r.course)).length, g.filter(r => r.credit === '비교과').length]; });
   $('#app').innerHTML = `
   <div class="top">
     <div><h1>${isAll ? '전체 참여대학' : esc(S.scope)} 수강신청 명단</h1><div class="asof">조회 시각 ${esc(S.asOf)} · 수강신청 마감 2026.12.2.(수) 23:59</div></div>
@@ -171,9 +171,9 @@ function viewList() {
     <div class="card stat"><div class="k">TOTAL</div><div class="v">${all.length}<small>명</small></div></div>
     <div class="card stat"><div class="k">AI제약바이오 ②</div><div class="v">${ph}<small>명</small></div></div>
     <div class="card stat"><div class="k">AI의료기기 ②</div><div class="v">${dv}<small>명</small></div></div>
-    <div class="card stat"><div class="k">마감 후 접수</div><div class="v">${late}<small>명</small></div></div>
+    <div class="card stat"><div class="k">비교과 참여</div><div class="v">${nc}<small>명</small></div></div>
   </div>
-  ${isAll ? `<div class="tw byuniv"><table><thead><tr><th>대학</th><th>합계</th><th>AI제약바이오</th><th>AI의료기기</th></tr></thead><tbody>${byU.map(([u, t, p, d]) => `<tr><td>${esc(u)}</td><td><b>${t}</b></td><td>${p}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${isAll ? `<div class="tw byuniv"><table><thead><tr><th>대학</th><th>합계</th><th>AI제약바이오</th><th>AI의료기기</th><th>그중 비교과</th></tr></thead><tbody>${byU.map(([u, t, p, d, n]) => `<tr><td>${esc(u)}</td><td><b>${t}</b></td><td>${p}</td><td>${d}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>` : ''}
   <div class="tools">
     <input id="q" type="search" placeholder="이름·학번·학과 검색" value="${esc(S.q)}" autocomplete="off">
     <select id="fc"><option value="">교과목 전체</option><option value="pharma"${S.course === 'pharma' ? ' selected' : ''}>AI제약바이오워케이션챌린지②</option><option value="device"${S.course === 'device' ? ' selected' : ''}>AI의료기기워케이션챌린지②</option></select>
@@ -194,17 +194,17 @@ function viewList() {
 function drawTable() {
   const rows = filtered();
   $('#cnt').textContent = `${rows.length}명 표시`;
-  $('#tw').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>신청일시</th><th>대학</th><th>이름</th><th>학번</th><th>학과</th><th>학년</th><th>교과목</th><th>목표 트랙</th><th>비고</th></tr></thead><tbody>${
-    rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td class="n">${esc(r.applied)}</td><td>${esc(r.univ)}</td><td class="pi"><b>${esc(r.name)}</b></td><td class="pi">${esc(r.sid)}</td><td>${esc(r.major)}</td><td>${esc(r.grade)}</td><td><span class="tag${isDev(r.course) ? ' dev' : ''}">${isDev(r.course) ? 'AI의료기기②' : 'AI제약바이오②'}</span></td><td>${esc(r.track)}</td><td>${r.late ? '<span class="tag late">마감 후</span> ' : ''}${r.updated ? `<span class="tag ed">수정 ${esc(r.updated.slice(5))}</span>` : ''}</td></tr>`).join('')
+  $('#tw').innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>신청일시</th><th>대학</th><th>이름</th><th>학번</th><th>학과</th><th>학년</th><th>참여 과정</th><th>이수 구분</th><th>목표 트랙</th><th>비고</th></tr></thead><tbody>${
+    rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td class="n">${esc(r.applied)}</td><td>${esc(r.univ)}</td><td class="pi"><b>${esc(r.name)}</b></td><td class="pi">${esc(r.sid)}</td><td>${esc(r.major)}</td><td>${esc(r.grade)}</td><td><span class="tag${isDev(r.course) ? ' dev' : ''}">${isDev(r.course) ? 'AI의료기기②' : 'AI제약바이오②'}</span></td><td>${r.credit === '비교과' ? '<span class="tag ed">비교과</span>' : '교과(2학점)'}</td><td>${esc(r.track)}</td><td>${r.late ? '<span class="tag late">마감 후</span> ' : ''}${r.updated ? `<span class="tag ed">수정 ${esc(r.updated.slice(5))}</span>` : ''}</td></tr>`).join('')
   }</tbody></table>` : `<div class="empty">${S.rows.length ? '조건에 맞는 신청자가 없습니다.' : '아직 수강신청한 학생이 없습니다.'}</div>`;
 }
 
 function downloadCsv() {
   if (!confirmBox()) return;
   const rows = filtered();
-  const head = ['번호', '신청일시', '대학', '이름', '학번', '학과', '학년', '교과목', '목표 트랙', '마감 후 접수', '정보 수정 시각'];
+  const head = ['번호', '신청일시', '대학', '이름', '학번', '학과', '학년', '참여 과정', '이수 구분', '목표 트랙', '마감 후 접수', '정보 수정 시각'];
   const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-  const csv = '﻿' + [head, ...rows.map((r, i) => [i + 1, r.applied, r.univ, r.name, r.sid, r.major, r.grade, r.course, r.track, r.late ? '예' : '', r.updated])].map(a => a.map(q).join(',')).join('\r\n');
+  const csv = '﻿' + [head, ...rows.map((r, i) => [i + 1, r.applied, r.univ, r.name, r.sid, r.major, r.grade, r.course, r.credit || '교과', r.track, r.late ? '예' : '', r.updated])].map(a => a.map(q).join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = `워케이션챌린지2_수강신청_${S.scope === 'all' ? '전체' : S.scope}_${(S.asOf || '').slice(0, 10)}.csv`;
@@ -224,7 +224,7 @@ function wake() { clearTimeout(idleT); if (S.token) idleT = setTimeout(() => log
 function demoApi(b) {
   if (b.action === 'login') return Promise.resolve(b.pw === 'demo' ? { ok: true, token: 'demo', account: b.id === 'master' ? '사업단(전체)' : (ACCOUNT_OPTIONS.find(x => x[0] === b.id) || [])[1], scope: b.id === 'master' ? 'all' : (ACCOUNT_OPTIONS.find(x => x[0] === b.id) || [])[1] } : { ok: false, message: '미리보기 비밀번호는 demo 입니다.' });
   const U = ['단국대학교', '건양대학교', '계명대학교', '아주대학교', '유한대학교'];
-  const rows = Array.from({ length: 23 }, (_, i) => ({ name: `예시학생${i + 1}`, univ: U[i % 5], sid: String(20240000 + i * 37), major: ['제약공학과', '의공학과', '생명과학과', '약학과'][i % 4], grade: `${(i % 4) + 1}학년`, course: i % 3 ? 'AI제약바이오워케이션챌린지②' : 'AI의료기기워케이션챌린지②', track: i % 3 ? 'T1 제약·바이오 품질·제조' : 'T5 의료기기 연구개발', applied: `2026-11-${String(24 + (i % 7)).padStart(2, '0')} 1${i % 10}:0${i % 6}`, updated: i % 7 === 0 ? '2026-12-01 09:10' : '', late: false }));
+  const rows = Array.from({ length: 23 }, (_, i) => ({ name: `예시학생${i + 1}`, univ: U[i % 5], sid: String(20240000 + i * 37), major: ['제약공학과', '의공학과', '생명과학과', '약학과'][i % 4], grade: `${(i % 4) + 1}학년`, course: i % 3 ? 'AI제약바이오워케이션챌린지②' : 'AI의료기기워케이션챌린지②', credit: i % 5 === 2 ? '비교과' : '교과', track: i % 3 ? 'T1 제약·바이오 품질·제조' : 'T5 의료기기 연구개발', applied: `2026-11-${String(24 + (i % 7)).padStart(2, '0')} 1${i % 10}:0${i % 6}`, updated: i % 7 === 0 ? '2026-12-01 09:10' : '', late: false }));
   return Promise.resolve({ ok: true, account: S.account, scope: S.scope, asOf: '2026-12-01 10:00', rows: S.scope === 'all' ? rows : rows.filter(r => r.univ === S.scope) });
 }
 
