@@ -210,6 +210,14 @@ details.ex>summary small{font-weight:500;color:var(--muted);font-size:13px}
 .check h3{margin:0 0 2px;font-size:16px}
 .check p.d{margin:0 0 10px;color:var(--muted);font-size:13.5px}
 .check form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.proof{margin-top:14px;border:1.5px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff;color:#141a3a;scroll-margin-top:120px}
+.proof .ph{background:#0b1030;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.06em}
+.proof .ph b{color:#5fd3e6;font-weight:800}
+.proof .pb{padding:14px 16px}
+.proof h4{margin:0 0 10px;font-size:17px}
+.proof dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14.5px}
+.proof dt{color:#5b6488}.proof dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.proof .pf{margin:12px 0 0;padding-top:10px;border-top:1px dashed #c9cfe3;color:#5b6488;font-size:12.5px;line-height:1.6}
 @media (max-width:600px){.check form{grid-template-columns:1fr}}
 
 /* 시간표 */
@@ -561,6 +569,14 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
       <button type="submit" class="btn btn-navy" id="checkBtn">확인하기</button>
     </form>
     <p class="status" id="checkStatus" role="status" aria-live="polite" hidden></p>
+    <div class="proof" id="proof" hidden>
+      <div class="ph"><span><b>WORKATION CHALLENGE ①</b> · AI첨단바이오 컨소시엄</span><span>사전과제 제출 확인</span></div>
+      <div class="pb">
+        <h4>리서치 카드(사전과제) 제출 확인</h4>
+        <dl id="proofList"></dl>
+        <p class="pf">초광역 성장엔진 인재육성사업단 · 사전과제 제출 시스템 기록 기준<br>stargate-aibio.vercel.app/prework · 개인정보 보호를 위해 이름·학번 일부를 가렸습니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -913,7 +929,17 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
     try {
       const u = CONFIG.SUBMIT_URL + '?action=check&name=' + encodeURIComponent(name) + '&sid=' + encodeURIComponent(sid);
       const out = await (await fetch(u, { redirect: 'follow' })).json();
-      if (out.ok && out.found) say(checkStatus, 'ok', out.at + ' 접수됨 · ' + out.track + ' · 1순위 ' + out.c1 + (out.count > 1 ? ' (총 ' + out.count + '회 제출, 마지막 제출 반영)' : ''));
+      $('proof').hidden = true;
+      if (out.ok && out.found) {
+        say(checkStatus, 'ok', out.at + ' 접수됨 · ' + out.track + ' · 1순위 ' + out.c1 + (out.count > 1 ? ' (총 ' + out.count + '회 제출, 마지막 제출 반영)' : ''));
+        const mName = name.length <= 2 ? name[0] + '*' : name[0] + '*'.repeat(name.length - 2) + name.slice(-1);
+        const mSid = sid.length > 4 ? sid.slice(0, 4) + '*'.repeat(sid.length - 4) : sid;
+        const n = new Date(), pad = x => String(x).padStart(2, '0');
+        const now = n.getFullYear() + '. ' + pad(n.getMonth() + 1) + '. ' + pad(n.getDate()) + '. ' + pad(n.getHours()) + ':' + pad(n.getMinutes());
+        const rows = [['성명', mName], ['학번', mSid], ['참여 트랙', out.track], ['1순위 관심 분야', out.c1], ['제출 상태', '제출 완료' + (out.count > 1 ? ' (총 ' + out.count + '회, 마지막 제출 반영)' : '')], ['접수 시각', '2026. ' + out.at], ['조회 시각', now]];
+        $('proofList').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) + '</dd>').join('');
+        $('proof').hidden = false; $('proof').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       else if (out.ok) say(checkStatus, 'bad', '제출 기록이 없습니다. 이름·학번을 다시 확인하거나 위에서 제출하십시오.');
       else throw new Error();
     } catch (err) { say(checkStatus, 'bad', '지금은 확인할 수 없습니다. 잠시 뒤 다시 시도하십시오.'); }
