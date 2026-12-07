@@ -985,9 +985,9 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
           if (full && full.ok && full.found && Array.isArray(full.fields) && full.fields.length) {
             const tk = KEY[out.track] || KEY[(full.fields.find(([h]) => /^track$|트랙/.test(h)) || [])[1]] || 'pharma';
             const NAMES = { univ: '소속 대학', track: '참여 트랙', c1: '1순위 관심 분야', c2: '2순위 관심 분야', major: '전공 계열', majorName: '전공명', grade: '학년', laptop: '노트북 지참' };
-            const label = (h) => { const q = /^q(\d)$/i.exec(h); return q ? (LABELS[tk][+q[1] - 1] || h) : (NAMES[h] || h); };
+            const label = (h) => { const q = /^(?:q|문항|질문|답변)\s*(\d)$/i.exec(h); return q ? (LABELS[tk][+q[1] - 1] || h) : (NAMES[h] || h); };
             const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-            $('proofItems').innerHTML = full.fields.filter(([, v]) => String(v).trim()).map(([h, v]) => '<div class="it' + (!/^q\d$/i.test(h) && String(v).length < 40 && !/\n/.test(v) ? ' s' : '') + '"><b>' + esc(label(h)) + '</b><div>' + esc(v) + '</div></div>').join('');
+            $('proofItems').innerHTML = full.fields.filter(([, v]) => String(v).trim()).map(([h, v]) => '<div class="it' + (!/^(?:q|문항|질문|답변)\s*\d$/i.test(h) && !/[①②③④⑤]/.test(h) && String(v).length < 40 && !/\n/.test(v) ? ' s' : '') + '"><b>' + esc(label(h)) + '</b><div>' + esc(v) + '</div></div>').join('');
             $('proofBody').hidden = false;
           }
         } catch (e) { /* 본문 조회 미지원: 요약만 표시 */ }
