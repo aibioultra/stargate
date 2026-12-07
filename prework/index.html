@@ -219,6 +219,13 @@ details.ex>summary small{font-weight:500;color:var(--muted);font-size:13px}
 .proof dt{color:#5b6488}.proof dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .proof .pa{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 14px}
 .proof .pa .btn{font-size:14px}
+.proof .pc{margin-top:14px;padding-top:12px;border-top:1px solid #e3e7f2}
+.proof .pc h5{margin:0 0 8px;font-size:15px;color:#0b1030}
+.proof .pc .it{margin:0 0 10px}
+.proof .pc .it b{display:block;font-size:13px;color:#2a3aa8;margin-bottom:3px}
+.proof .pc .it div{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.proof .pc .it.s{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;margin-bottom:6px}
+.proof .pc .it.s b{margin:0;color:#5b6488;font-weight:600;font-size:13.5px}
 .proof .pf{margin:12px 0 0;padding-top:10px;border-top:1px dashed #c9cfe3;color:#5b6488;font-size:12.5px;line-height:1.6}
 @media (max-width:600px){.check form{grid-template-columns:1fr}}
 
@@ -576,6 +583,7 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
       <div class="pb">
         <h4>리서치 카드(사전과제) 제출 확인</h4>
         <dl id="proofList"></dl>
+        <div class="pc" id="proofBody" hidden><h5>제출 내용 (리서치 카드 본문)</h5><div id="proofItems"></div></div>
         <p class="pf">초광역 성장엔진 인재육성사업단 · 사전과제 제출 시스템 기록 기준<br>stargate-aibio.vercel.app/prework · 개인정보 보호를 위해 이름·학번 일부를 가렸습니다.</p>
       </div>
       <div class="pa" data-html2canvas-ignore><button type="button" class="btn btn-navy" id="proofPdf">PDF로 내려받기</button></div>
@@ -932,8 +940,19 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
       if (!window.jspdf) await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
       const canvas = await html2canvas($('proof'), { scale: 2, backgroundColor: '#ffffff', useCORS: true });
       const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-      const W = 210, m = 18, w = W - m * 2, h = canvas.height * w / canvas.width;
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', m, 20, w, h);
+      const m = 15, w = 210 - m * 2, pageH = 297 - m * 2, pxPerMm = canvas.width / w, slice = Math.floor(pageH * pxPerMm);
+      const ctx0 = canvas.getContext('2d');
+      const blank = (row) => { const d = ctx0.getImageData(0, row, canvas.width, 1).data; for (let k = 0; k < d.length; k += 16) if (d[k] < 235 || d[k + 1] < 235 || d[k + 2] < 235) { const x = (k / 4) % canvas.width; if (x > 8 && x < canvas.width - 8) return false; } return true; };
+      for (let y = 0, i = 0; y < canvas.height; i++) {
+        let hh = Math.min(slice, canvas.height - y);
+        if (y + hh < canvas.height) { for (let t = 0; t < 160; t++) if (blank(y + hh - t)) { hh -= t; break; } }
+        const c = document.createElement('canvas');
+        c.width = canvas.width; c.height = hh;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, hh); g.drawImage(canvas, 0, y, canvas.width, hh, 0, 0, canvas.width, hh);
+        if (i) pdf.addPage();
+        pdf.addImage(c.toDataURL('image/png'), 'PNG', m, m, w, hh / pxPerMm);
+        y += hh;
+      }
       pdf.save('사전과제_제출확인_' + proofMeta.track + '_' + proofMeta.sid + '.pdf');
     } catch (e) { say(checkStatus, 'bad', 'PDF를 만들지 못했습니다. 카드 화면을 캡처해 사용하십시오.'); }
     finally { b.disabled = false; b.textContent = label; }
@@ -960,6 +979,18 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
         const rows = [['성명', mName], ['학번', mSid], ['참여 트랙', out.track], ['1순위 관심 분야', out.c1], ['제출 상태', '제출 완료' + (out.count > 1 ? ' (총 ' + out.count + '회, 마지막 제출 반영)' : '')], ['접수 시각', '2026. ' + out.at], ['조회 시각', now]];
         $('proofList').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) + '</dd>').join('');
         proofMeta = { sid: mSid.replace(/\*/g, 'x'), track: out.track };
+        $('proofBody').hidden = true; $('proofItems').innerHTML = '';
+        try {
+          const full = await (await fetch(CONFIG.SUBMIT_URL + '?action=full&name=' + encodeURIComponent(name) + '&sid=' + encodeURIComponent(sid), { redirect: 'follow' })).json();
+          if (full && full.ok && full.found && Array.isArray(full.fields) && full.fields.length) {
+            const tk = KEY[out.track] || KEY[(full.fields.find(([h]) => /^track$|트랙/.test(h)) || [])[1]] || 'pharma';
+            const NAMES = { univ: '소속 대학', track: '참여 트랙', c1: '1순위 관심 분야', c2: '2순위 관심 분야', major: '전공 계열', majorName: '전공명', grade: '학년', laptop: '노트북 지참' };
+            const label = (h) => { const q = /^q(\d)$/i.exec(h); return q ? (LABELS[tk][+q[1] - 1] || h) : (NAMES[h] || h); };
+            const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            $('proofItems').innerHTML = full.fields.filter(([, v]) => String(v).trim()).map(([h, v]) => '<div class="it' + (!/^q\d$/i.test(h) && String(v).length < 40 && !/\n/.test(v) ? ' s' : '') + '"><b>' + esc(label(h)) + '</b><div>' + esc(v) + '</div></div>').join('');
+            $('proofBody').hidden = false;
+          }
+        } catch (e) { /* 본문 조회 미지원: 요약만 표시 */ }
         $('proof').hidden = false; $('proof').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       else if (out.ok) say(checkStatus, 'bad', '제출 기록이 없습니다. 이름·학번을 다시 확인하거나 위에서 제출하십시오.');
