@@ -217,6 +217,8 @@ details.ex>summary small{font-weight:500;color:var(--muted);font-size:13px}
 .proof h4{margin:0 0 10px;font-size:17px}
 .proof dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:14.5px}
 .proof dt{color:#5b6488}.proof dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.proof .pa{display:flex;justify-content:flex-end;gap:8px;padding:0 16px 14px}
+.proof .pa .btn{font-size:14px}
 .proof .pf{margin:12px 0 0;padding-top:10px;border-top:1px dashed #c9cfe3;color:#5b6488;font-size:12.5px;line-height:1.6}
 @media (max-width:600px){.check form{grid-template-columns:1fr}}
 
@@ -576,6 +578,7 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
         <dl id="proofList"></dl>
         <p class="pf">초광역 성장엔진 인재육성사업단 · 사전과제 제출 시스템 기록 기준<br>stargate-aibio.vercel.app/prework · 개인정보 보호를 위해 이름·학번 일부를 가렸습니다.</p>
       </div>
+      <div class="pa" data-html2canvas-ignore><button type="button" class="btn btn-navy" id="proofPdf">PDF로 내려받기</button></div>
     </div>
   </div>
 </section>
@@ -918,6 +921,24 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
     } finally { btn.disabled = false; }
   });
 
+  /* 제출 확인 PDF */
+  const loadJs = src => new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+  let proofMeta = { sid: '', track: '' };
+  $('proofPdf').addEventListener('click', async () => {
+    const b = $('proofPdf'), label = b.textContent;
+    b.disabled = true; b.textContent = 'PDF 만드는 중…';
+    try {
+      if (!window.html2canvas) await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      if (!window.jspdf) await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      const canvas = await html2canvas($('proof'), { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+      const W = 210, m = 18, w = W - m * 2, h = canvas.height * w / canvas.width;
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', m, 20, w, h);
+      pdf.save('사전과제_제출확인_' + proofMeta.track + '_' + proofMeta.sid + '.pdf');
+    } catch (e) { say(checkStatus, 'bad', 'PDF를 만들지 못했습니다. 카드 화면을 캡처해 사용하십시오.'); }
+    finally { b.disabled = false; b.textContent = label; }
+  });
+
   /* 제출 확인 */
   const checkStatus = $('checkStatus');
   $('checkForm').addEventListener('submit', async (e) => {
@@ -938,6 +959,7 @@ footer a{color:var(--navy);font-weight:700;text-decoration:none}
         const now = n.getFullYear() + '. ' + pad(n.getMonth() + 1) + '. ' + pad(n.getDate()) + '. ' + pad(n.getHours()) + ':' + pad(n.getMinutes());
         const rows = [['성명', mName], ['학번', mSid], ['참여 트랙', out.track], ['1순위 관심 분야', out.c1], ['제출 상태', '제출 완료' + (out.count > 1 ? ' (총 ' + out.count + '회, 마지막 제출 반영)' : '')], ['접수 시각', '2026. ' + out.at], ['조회 시각', now]];
         $('proofList').innerHTML = rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) + '</dd>').join('');
+        proofMeta = { sid: mSid.replace(/\*/g, 'x'), track: out.track };
         $('proof').hidden = false; $('proof').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       else if (out.ok) say(checkStatus, 'bad', '제출 기록이 없습니다. 이름·학번을 다시 확인하거나 위에서 제출하십시오.');
