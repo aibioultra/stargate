@@ -54,11 +54,7 @@ button{font-family:inherit}
 svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
-/* draft bar + TBD chips */
-.draftbar{background:var(--tbd-bg);color:var(--tbd-ink);font-size:13px;border-bottom:1px solid var(--tbd-line)}
-.draftbar .wrap{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}
-.draftbar p{margin:0;font-weight:500}
-.draftbar button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--tbd-line);background:var(--paper);color:var(--tbd-ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
+/* TBD chips */
 .tbd{display:inline-flex;align-items:center;gap:4px;padding:0 9px;border:1.5px dashed var(--tbd-line);background:var(--tbd-bg);color:var(--tbd-ink);border-radius:999px;font-size:.8em;font-weight:700;line-height:1.75;white-space:nowrap;vertical-align:baseline;font-family:var(--f-kr);letter-spacing:0;font-style:normal}
 .tbd::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--tbd-line)}
 .tbd.flash{animation:flash 1.4s ease}
@@ -543,13 +539,6 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></symbol>
   <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5.5h9M8.5 3.5v2M6 5.5c.6 3 2.6 5.5 5.5 7M11 5.5c-.7 3.2-3 6-6.5 7.5"/><path d="M12.5 20.5l3.8-9 3.8 9M13.8 17.5h5"/></symbol>
 </svg>
-
-<div class="draftbar" role="note">
-  <div class="wrap">
-    <p>시안 페이지입니다. 노란 점선 표시는 아직 확정되지 않은 항목입니다.</p>
-    <button type="button" id="tbdFind"><svg class="i"><use href="#i-search"/></svg>미확정 항목 <span id="tbdCount">0</span>개 차례로 보기</button>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="wrap header-in">
@@ -1471,19 +1460,6 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     menuBtn.setAttribute('aria-expanded', String(open));
   });
   $$('#mnav a').forEach(a => a.addEventListener('click', () => { mnav.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }));
-
-  /* ---- TBD finder ---- */
-  const tbds = $$('main .tbd');
-  $('#tbdCount').textContent = tbds.length;
-  let tbdIdx = -1;
-  $('#tbdFind').addEventListener('click', () => {
-    if (!tbds.length) return;
-    tbdIdx = (tbdIdx + 1) % tbds.length;
-    const el = tbds[tbdIdx];
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-    toast(`미확정 항목 ${tbdIdx + 1} / ${tbds.length}`);
-  });
 
   /* ---- anchor tiles ---- */
   const ANCHORS = [
