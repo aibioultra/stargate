@@ -176,6 +176,18 @@ main section+section{border-top:1px solid var(--rule)}
 .ph h3{margin:0;font-size:21px}
 .ph img{grid-row:span 3;height:112px;width:auto;max-width:none}
 .ph p{margin:0;color:var(--muted);font-size:15px}
+.vod{margin-top:18px}
+.vod .vh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.vod .vh h3{margin:0;font-size:21px}
+.vod>p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:760px){.vg{grid-template-columns:minmax(0,1fr)}}
+.vg h4{margin:0 0 10px;font-size:16px;color:var(--main)}
+.vl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:15px}
+.vl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--main-tint);color:var(--main);font-weight:800;display:grid;place-items:center;font-size:14px}
+.vl b{display:block;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+.vl span{display:block;color:var(--muted);font-size:14px}
 .tag{display:inline-flex;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--main-tint);color:var(--main);justify-self:start}
 .tag.now{background:var(--cyan);color:var(--ink-deep)}
 .tag.done{background:var(--soft);color:var(--muted)}
@@ -304,10 +316,30 @@ main section+section{border-top:1px solid var(--rule)}
 
   <section id="online" class="gut"><div class="in">
     <div class="sh"><h2>D-MOOC 사전학습 · 사후과제</h2><span class="when">D-MOOC에서 이수</span>
-      <p>사전학습과 사후과제는 D-MOOC 강좌에서 수강하고 제출하며, D-MOOC 기록으로 이수를 확인합니다. 강좌 주소와 콘텐츠 구성, 이수 기준은 강좌 개설 후 안내합니다.</p></div>
+      <p>사전학습과 사후과제는 D-MOOC 강좌에서 수강하고 제출하며, D-MOOC 기록으로 이수를 확인합니다. 강좌 주소와 이수 기준은 강좌 개설 후 안내합니다.</p></div>
     <div class="two">
-      <div class="card ph" data-step="1"><span class="when">12. 29.(화) ~ 1. 5.(화)</span><img src="img/c2-guide.webp" alt="" loading="lazy" decoding="async"><h3>사전학습</h3><p>현장학습 전에 D-MOOC 온라인 콘텐츠를 수강합니다.</p><span class="tag" data-tag="1">예정</span></div>
+      <div class="card ph" data-step="1"><span class="when">12. 29.(화) ~ 1. 5.(화)</span><img src="img/c2-guide.webp" alt="" loading="lazy" decoding="async"><h3>사전학습</h3><p>현장학습 전에 D-MOOC에서 취업 준비 강의 4편과 현직자 직무 인터뷰 6편을 수강합니다.</p><span class="tag" data-tag="1">예정</span></div>
       <div class="card ph" data-step="3"><span class="when">1. 8.(금) ~ 1. 9.(토)</span><img src="img/c5-signal.webp" alt="" loading="lazy" decoding="async"><h3>사후과제</h3><p>현장학습을 마친 뒤 D-MOOC에서 사후과제를 수행하고 제출합니다.</p><span class="tag" data-tag="3">예정</span></div>
+    </div>
+    <div class="card vod" id="vod">
+      <div class="vh"><h3>사전학습 VOD 10편</h3><span class="tag">12. 29.(화)부터 D-MOOC 공개</span></div>
+      <p>취업 준비 강의 4편과 현직자 직무 인터뷰 6편으로 구성됩니다. 영상 제목과 구성은 제작 과정에서 바뀔 수 있습니다.</p>
+      <div class="vg">
+        <div><h4>취업 준비 강의 4편</h4><ol class="vl">
+          <li><i>1</i><div><b>경험을 직무 언어로 — 자기소개서 작성·점검 전략</b><span>지원 동기·직무 역량·협업과 문제 해결·성장 계획 4문항 작성과 점검</span></div></li>
+          <li><i>2</i><div><b>한 장으로 증명하는 직무 적합성 — 이력서 작성 전략</b><span>교육·자격·경험 항목 정리와 직무 키워드 배치</span></div></li>
+          <li><i>3</i><div><b>앵커기업 모의면접 실전 대비 — 1분 자기소개부터 꼬리 질문까지</b><span>직무·인성 질문과 제출 서류에서 나오는 질문 대비</span></div></li>
+          <li><i>4</i><div><b>AI 채용, 이렇게 대응합니다 — AI 역량검사·AI 면접 준비법</b><span>유형별 응시 요령, AI로 서류를 다듬을 때 주의할 점</span></div></li>
+        </ol></div>
+        <div><h4>현직자 직무 인터뷰 6편</h4><ol class="vl">
+          <li><i>5</i><div><b>제약바이오 QC | 연구실에서 품질 현장으로</b><span>R&amp;D와 QC를 모두 경험한 현직자가 말하는 시험·분석 업무</span></div></li>
+          <li><i>6</i><div><b>제약바이오 QA | GMP의 마지막 관문, 품질보증</b><span>일탈·변경관리, 문서 검토, 출하 승인</span></div></li>
+          <li><i>7</i><div><b>제약바이오 생산 | GMP 공장의 하루</b><span>공정 운영, 제조기록서, 현장에서 필요한 역량</span></div></li>
+          <li><i>8</i><div><b>의료기기 QC | 검사로 지키는 제품의 신뢰</b><span>수입·공정·출하 검사와 시험 성적서</span></div></li>
+          <li><i>9</i><div><b>의료기기 QA | QMS로 움직이는 품질보증</b><span>의료기기 GMP·ISO 13485, 내부 심사와 시정조치(CAPA)</span></div></li>
+          <li><i>10</i><div><b>의료기기 RA | 제품을 시장으로 보내는 인허가</b><span>품목허가·인증, 기술문서, 해외 인허가(FDA·CE)</span></div></li>
+        </ol></div>
+      </div>
     </div>
     <div class="cta"><a class="btn ln dmooc" href="#online">D-MOOC 강좌</a></div>
   </div></section>
