@@ -188,6 +188,19 @@ main section+section{border-top:1px solid var(--rule)}
 .vl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--main-tint);color:var(--main);font-weight:800;display:grid;place-items:center;font-size:14px}
 .vl b{display:block;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
 .vl span{display:block;color:var(--muted);font-size:14px}
+.mo{margin-top:18px}
+.mo h3{margin:0 0 6px;font-size:21px}
+.mo>p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.mol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.mol{grid-template-columns:minmax(0,1fr)}}
+.mol a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:76px;padding:14px 16px;border-radius:12px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);text-decoration:none}
+.mol a:hover{border-color:var(--main)}
+.mol b{font-size:15.5px;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
+.mol a>span{grid-column:1;font-size:13.5px;color:var(--muted)}
+.mol svg{grid-row:1/3;grid-column:2;width:20px;height:20px;stroke:var(--main)}
+.mol .k{display:inline-block;margin-right:7px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:800;line-height:20px;vertical-align:2px;background:var(--main-tint);color:var(--main)}
+.mol .k.nc{background:var(--warn-tint);color:var(--warn)}
+.checks a{color:var(--main);font-weight:700}
 .tag{display:inline-flex;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--main-tint);color:var(--main);justify-self:start}
 .tag.now{background:var(--cyan);color:var(--ink-deep)}
 .tag.done{background:var(--soft);color:var(--muted)}
@@ -253,7 +266,7 @@ main section+section{border-top:1px solid var(--rule)}
       </div>
       <div class="cta">
         <a class="btn cy" href="#pre">양식 내려받기 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg></a>
-        <a class="btn gd dmooc" href="#online">D-MOOC 강좌</a>
+        <a class="btn gd" href="#dmooc">D-MOOC 강좌 바로가기</a>
       </div>
     </div>
     <div class="hero-img"><img src="img/campus-hero.webp" alt="STARGATE 캠퍼스 게이트 앞에 선 다섯 크루" decoding="async"></div>
@@ -296,7 +309,7 @@ main section+section{border-top:1px solid var(--rule)}
           <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>지원 트랙(T1~T6)과 모의면접 희망 기업(1·2지망)을 꼭 적어 주십시오.</span></li>
           <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>자기소개서는 4문항, 문항별 500~800자(공백 포함)로 작성합니다.</span></li>
           <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>마지막 장의 개인정보 수집·이용과 앵커기업 제3자 제공에 동의해야 서류가 기업에 전달됩니다.</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>PDF로 저장해 D-MOOC 과제란에 제출합니다. 파일 이름은 <code>소속대학_학번_이름_트랙</code>입니다(예: <code>단국대_20261234_홍길동_T1</code>).</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>PDF로 저장해 <a href="#dmooc">D-MOOC 강좌</a> 과제란에 제출합니다. 파일 이름은 <code>소속대학_학번_이름_트랙</code>입니다(예: <code>단국대_20261234_홍길동_T1</code>).</span></li>
         </ul>
       </div>
       <div class="card">
@@ -316,7 +329,7 @@ main section+section{border-top:1px solid var(--rule)}
 
   <section id="online" class="gut"><div class="in">
     <div class="sh"><h2>D-MOOC 사전학습 · 사후과제</h2><span class="when">D-MOOC에서 이수</span>
-      <p>사전학습과 사후과제는 D-MOOC 강좌에서 수강하고 제출하며, D-MOOC 기록으로 이수를 확인합니다. 강좌 주소와 이수 기준은 강좌 개설 후 안내합니다.</p></div>
+      <p>사전학습과 사후과제는 D-MOOC 강좌에서 수강하고 제출하며, D-MOOC 기록으로 이수를 확인합니다. 아래에서 본인에게 해당하는 강좌를 골라 신청합니다.</p></div>
     <div class="two">
       <div class="card ph" data-step="1"><span class="when">12. 29.(화) ~ 1. 5.(화)</span><img src="img/c2-guide.webp" alt="" loading="lazy" decoding="async"><h3>사전학습</h3><p>현장학습 전에 D-MOOC에서 취업 준비 강의 4편과 현직자 직무 인터뷰 6편을 수강합니다.</p><span class="tag" data-tag="1">예정</span></div>
       <div class="card ph" data-step="3"><span class="when">1. 8.(금) ~ 1. 9.(토)</span><img src="img/c5-signal.webp" alt="" loading="lazy" decoding="async"><h3>사후과제</h3><p>현장학습을 마친 뒤 D-MOOC에서 사후과제를 수행하고 제출합니다.</p><span class="tag" data-tag="3">예정</span></div>
@@ -341,7 +354,15 @@ main section+section{border-top:1px solid var(--rule)}
         </ol></div>
       </div>
     </div>
-    <div class="cta"><a class="btn ln dmooc" href="#online">D-MOOC 강좌</a></div>
+    <div class="card mo" id="dmooc">
+      <h3>D-MOOC 강좌 바로가기</h3>
+      <p>본인이 신청한 과정에 맞는 강좌 하나를 골라 수강신청합니다. 사전과제 제출, 사전학습 VOD 수강, 사후과제 제출을 모두 이 강좌에서 진행합니다.</p>
+      <div class="mol">
+        <a href="https://mooc.dankook.ac.kr/courses/6b2c7494073dca3b4c742e88" target="_blank" rel="noopener"><b><span class="k">교과</span>AI제약바이오워케이션챌린지II</b><span>제약·바이오 분야 교과목(2학점) 수강생</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://mooc.dankook.ac.kr/courses/6b2c74dc065e13484430a6f1" target="_blank" rel="noopener"><b><span class="k">교과</span>AI의료기기워케이션챌린지II</b><span>의료기기 분야 교과목(2학점) 수강생</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a href="https://mooc.dankook.ac.kr/courses/6b2c71ad879b9603ef1db4a2" target="_blank" rel="noopener"><b><span class="k nc">비교과</span>AI첨단바이오워케이션챌린지Ⅱ</b><span>학점 인정 없이 참여하는 학생</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
   </div></section>
 
   <section id="field" class="gut"><div class="in">
@@ -420,7 +441,7 @@ main section+section{border-top:1px solid var(--rule)}
 {
   /* 운영 설정: 주소가 정해지면 따옴표 안에 넣습니다. 비워 두면 '추후 안내'로 보입니다. */
   const CONFIG = {
-    DMOOC_URL: '',   /* 워케이션챌린지② D-MOOC 강좌 주소 */
+    DMOOC_URL: '',   /* 사용 안 함: D-MOOC 강좌 3개 주소는 본문 #dmooc 카드에 있습니다 */
     FIELD_URL: 'field/'    /* 현장학습 별도 안내 페이지 주소 */
   };
   /* 일정(한국 시간 날짜) */
