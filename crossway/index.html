@@ -343,6 +343,14 @@ h2{font-size:clamp(1.65rem,3.2vw,2.4rem);line-height:1.32;letter-spacing:-.04em;
 .site p{grid-column:1/-1;margin:8px 0 0;font-size:14.5px;color:var(--muted)}
 .site .day-link{grid-column:1/-1;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy)}
 .site.online{background:var(--mist);border-style:dashed}
+.site.wide{grid-column:1/-1;flex-direction:row}
+.site.wide .ph{flex:0 0 48%;aspect-ratio:auto;min-height:320px}
+.site.wide .sb{flex:1 1 auto;align-content:center}
+@media (max-width:760px){.site.wide{flex-direction:column}.site.wide .ph{flex:none;aspect-ratio:16/9;min-height:0}}
+.stu-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}
+.stu-link:hover{text-decoration:underline}
+.apply-card .fine{margin:14px 0 0;font-size:12.5px;color:var(--on-dark-muted)}
+.apply-card a.btn{position:relative}
 @media (max-width:760px){.sites{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.site .sb{grid-template-columns:minmax(0,1fr)}.site .num{text-align:left}}
 
@@ -548,6 +556,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       <a href="#who">참가 대상</a>
       <a href="#included">포함 사항</a>
       <a href="#route">일정</a>
+      <a href="#student">학생 사전과제</a>
       <a href="#sites">탐사 거점</a>
       <a href="#plan">출장 준비</a>
       <a href="#faq">FAQ</a>
@@ -560,6 +569,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       <a href="#who">참가 대상</a>
       <a href="#included">포함 사항</a>
       <a href="#route">일정</a>
+      <a href="#student">학생 사전과제</a>
       <a href="#stay">숙소</a>
       <a href="#sites">탐사 거점</a>
       <a href="#plan">출장 준비</a>
@@ -581,12 +591,15 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       <p class="lead">일본 제약 1번지 <b>도야마</b>, 바이오메디컬 DX 연구거점 <b>JAIST</b>, 민관협력 창업거점 <b>CLL</b>을 한 번의 출장으로 만납니다. 앵커기업과 대학이 각자의 현안을 들고 가서 현지 기관과 마주 앉고, 바이오워케이션챌린지①에서 선발한 학생들이 함께합니다.</p>
       <div class="cta-row">
         <a class="btn btn-navy" href="#route">일정 보기<svg class="i"><use href="#i-right"/></svg></a>
+        <a class="btn btn-ghost" href="https://forms.gle/NAAiHP5ZkxqmE8z17" target="_blank" rel="noopener">학생 발표자료 제출<svg class="i"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#plan">출장 준비</a>
       </div>
       <p class="deadline">참가자 명단 <b>확정 완료</b> · 참가 인원 <b>38명</b></p>
+      <p class="deadline">학생 발표자료 초안 <b>1. 15.(금)</b> · 최종 <b>1. 22.(금)</b></p>
+      <p class="deadline">※ 모든 일정은 상황에 따라 바뀔 수 있습니다.</p>
       <ul class="facts">
         <li><span class="k">WHEN</span><span class="v">2027. 1. 27.(수)–30.(토)<br>3박 4일</span></li>
-        <li><span class="k">WHERE</span><span class="v">일본 이시카와·도야마<br>가나자와 한 곳에서 숙박</span></li>
+        <li><span class="k">WHERE</span><span class="v">일본 이시카와·도야마<br>가나자와에서 3박</span></li>
         <li><span class="k">WHO</span><span class="v">앵커기업 재직자 8명<br>대학 관계자 16명<br>학생 14명</span></li>
       </ul>
     </div>
@@ -594,7 +607,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     <figure class="route-card" aria-label="탐사 항로도">
       <div class="route-top"><span>CROSSWAY ROUTE · 2027</span><span class="badge">3 GATES · 1 BASE</span></div>
       <svg class="map" viewBox="0 0 520 470" role="img" aria-labelledby="mapTitle">
-        <title id="mapTitle">고마쓰공항으로 들어와 가나자와 거점의 CLL, 노미시 JAIST, 도야마를 차례로 잇고, 나가노현 마쓰모토의 신슈대와는 온라인으로 연결하는 항로</title>
+        <title id="mapTitle">고마쓰공항으로 들어와 가나자와 거점의 CLL, 노미시 JAIST, 도야마를 차례로 잇는 항로</title>
         <g class="gridl">
           <line x1="103" y1="0" x2="103" y2="440"/><line x1="224" y1="0" x2="224" y2="440"/><line x1="345" y1="0" x2="345" y2="440"/><line x1="466" y1="0" x2="466" y2="440"/>
           <line x1="0" y1="111" x2="520" y2="111"/><line x1="0" y1="230" x2="520" y2="230"/><line x1="0" y1="349" x2="520" y2="349"/>
@@ -605,27 +618,22 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         </g>
         <ellipse class="halo" cx="112" cy="245" rx="78" ry="88"/>
         <circle class="halo" cx="275" cy="135" r="50"/>
-        <circle class="halo" cx="458" cy="353" r="46"/>
         <text class="reg-en" x="36" y="364">ISHIKAWA</text>
         <text class="reg-en" x="246" y="74">TOYAMA</text>
-        <text class="reg-en" x="420" y="292">NAGANO</text>
         <text class="urole dim" x="10" y="264">FROM ICN</text>
         <path class="route air" d="M-6 246 Q 36 252 81 282"/>
         <path class="route" d="M81 282 Q 98 264 124 258"/>
         <path class="route" d="M124 258 Q 146 232 139 201"/>
         <path class="route" d="M139 201 Q 200 140 274 135"/>
-        <path class="route online" d="M139 201 Q 330 262 458 353"/>
         <circle class="node" cx="81" cy="282" r="7"/>
         <circle class="node" cx="124" cy="258" r="7"/>
         <circle class="node" cx="274" cy="135" r="7"/>
-        <circle class="node off" cx="458" cy="353" r="7"/>
         <circle class="pulse" cx="139" cy="201" r="12"/>
         <circle class="hub" cx="139" cy="201" r="11"/>
         <text class="uname" x="122" y="196" text-anchor="end">가나자와</text><text class="urole" x="122" y="213" text-anchor="end">BASE · 3 NIGHTS</text><text class="urole" x="122" y="229" text-anchor="end">D1 · CLL</text>
         <text class="uname" x="140" y="266">JAIST</text><text class="urole" x="140" y="283">D2 · NOMI</text>
         <text class="uname" x="44" y="314">고마쓰</text><text class="urole" x="44" y="331">KMQ · IN / OUT</text>
         <text class="uname" x="292" y="131">도야마</text><text class="urole" x="292" y="148">D3 · DAY TRIP</text>
-        <text class="uname" x="444" y="331" text-anchor="end">신슈대</text><text class="urole dim" x="444" y="390" text-anchor="end">ONLINE · MATSUMOTO</text>
         <g class="compass">
           <text x="466" y="20" text-anchor="middle">N</text>
           <path class="n" d="M466 26 L472 52 L466 52 L460 52 Z"/>
@@ -645,12 +653,12 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     <ul>
       <li><b>6,335억 엔</b><span>도야마현 의약품 생산액 (2024)</span></li>
       <li><b>No.1</b><span>인구당 의약품 생산액·제조소·종사자 수 일본 1위, 도야마</span></li>
-      <li><b>22건</b><span>신슈대 병원·기업 의료기기 공동개발 사례</span></li>
+      <li><b>1 DAY</b><span>JAIST와 여는 전일 공동심포지엄</span></li>
       <li><b>약 1시간</b><span>가나자와–도야마 전세버스, 당일 왕복</span></li>
-      <li><b>1 BASE</b><span>숙소는 가나자와 한 곳, 짐을 옮기지 않습니다</span></li>
+      <li><b>1 BASE</b><span>3박 모두 가나자와, 짐을 옮기지 않습니다</span></li>
       <li><b>8곳</b><span>함께 현안을 여는 앵커기업·기관</span></li>
     </ul>
-    <p class="src">출처: 富山県 「くすりの富山県」(2026.5), 信州大学 「医療機器等成果事例集 2026」</p>
+    <p class="src">출처: 富山県 「くすりの富山県」(2026.5)</p>
   </div>
 </section>
 
@@ -674,7 +682,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg><span>도야마 제약 클러스터의 인재 파이프라인과 재직자 연수 모델</span></li>
           <li><svg class="i"><use href="#i-check"/></svg><span>JAIST 연구실과의 공동연구·기술이전 접점</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span>병원 니즈에서 출발한 신슈대 의료기기 공동개발 방식</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>CLL에서 만나는 가나자와 창업가·기업 네트워크</span></li>
         </ul>
         <div class="rec"><span>참가 인원</span><b>8명 · 기업·기관별 1명</b></div>
       </article>
@@ -700,10 +708,11 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <p class="gain">가져갈 것</p>
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg><span>JAIST 연구실 탐방과 대학원생 교류</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span>앵커기업 현안을 다루는 팀 리서치와 현지 발표</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span>CLL·JAIST에서 영어 팀 발표와 현지 피드백</span></li>
           <li><svg class="i"><use href="#i-check"/></svg><span>비교과 이수 인정과 2월 성과공유회 발표 기회</span></li>
         </ul>
         <div class="rec"><span>참가 인원</span><b>14명</b></div>
+        <a class="stu-link" href="#student">사전과제·발표자료 제출 안내<svg class="i"><use href="#i-right"/></svg></a>
       </article>
       <div class="aud-note">
         <span class="ai2" aria-hidden="true"><svg class="i"><use href="#i-users"/></svg></span>
@@ -737,7 +746,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <path class="l d" d="M0 250 H400"/>
         </svg>
         <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">PHOTO 01 · BASE</span><span class="cap">가나자와역 쓰즈미몬</span><span class="sub">탐사의 관문. 숙소에서 걸어서 15분 안팎입니다.</span></figcaption>
+        <figcaption><span class="no">PHOTO 01 · BASE</span><span class="cap">가나자와역 쓰즈미몬</span><span class="sub">탐사의 관문. 숙소에서 걸어서 20분 안팎입니다.</span></figcaption>
       </figure>
       <figure class="ph" data-photo="alps" data-alt="도야마 시내와 다테야마 연봉">
         <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-snow="18">
@@ -763,11 +772,11 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <path class="l c" d="M0 262 Q100 250 200 262 T400 256"/>
         </svg>
         <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">PHOTO 03 · DAY 2</span><span class="cap">겐로쿠엔의 유키즈리</span><span class="sub">눈 무게를 견디도록 소나무에 매단 밧줄</span></figcaption>
+        <figcaption><span class="no">PHOTO 03 · DAY 1</span><span class="cap">겐로쿠엔의 유키즈리</span><span class="sub">눈 무게를 견디도록 소나무에 매단 밧줄</span></figcaption>
       </figure>
       <figure class="ph" data-photo="omicho" data-alt="가나자와 오미초 시장">
         <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">PHOTO 04 · BASE</span><span class="cap">오미초 시장</span><span class="sub">숙소 바로 옆, '가나자와의 부엌'이라 불리는 시장</span></figcaption>
+        <figcaption><span class="no">PHOTO 04 · BASE</span><span class="cap">오미초 시장</span><span class="sub">두 숙소 모두 가까운 '가나자와의 부엌'</span></figcaption>
       </figure>
     </div>
   </div>
@@ -807,8 +816,8 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-brief"/></svg></span><h3>사전 브리핑</h3><p>1월 중순 온라인 설명회에서 방문처 정보를 나누고 기관별 질문을 다듬습니다. <span class="tbd">날짜 추후 안내</span></p></div>
       <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-flask"/></svg></span><h3>현장 브리핑과 투어</h3><p>연구실, 제약 클러스터, 창업 거점에서 담당자 설명을 듣고 시설을 둘러봅니다. <span class="tbd">협의 중</span></p></div>
       <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span><h3>기관 맞춤 1:1 미팅</h3><p>참가자 등록 때 적은 현안을 바탕으로 현지 기관과 따로 마주 앉는 자리를 만듭니다. <span class="tbd">협의 중</span></p></div>
-      <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-dinner"/></svg></span><h3>크로스웨이 네트워킹 디너</h3><p>참가 기관끼리, 그리고 현지 관계자와 저녁을 함께하며 관계를 이어 갑니다. <span class="tbd">현지 초청 협의 중</span></p></div>
-      <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span><h3>이동과 통역</h3><p>항공·숙박(전원 1인 1실)·식사·현지 이동·통역을 사업단이 준비하고 부담합니다.</p></div>
+      <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-dinner"/></svg></span><h3>크로스웨이 네트워킹 디너</h3><p>첫날 저녁, 오미초 시장 2층 향토요리 식당 이치노쿠라(市の蔵)에서 탐사대 전원이 함께 식사하며 관계를 이어 갑니다.</p></div>
+      <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span><h3>이동과 통역</h3><p>항공·숙박·식사·현지 이동·통역(2명 동행)을 사업단이 준비하고 부담합니다.</p></div>
       <div class="inc"><span class="ii" aria-hidden="true"><svg class="i"><use href="#i-doc"/></svg></span><h3>인사이트 리포트</h3><p>귀국 후 방문처별 핵심 내용과 후속 협력 과제를 정리해 참가 기관에 드립니다.</p></div>
     </div>
 
@@ -822,8 +831,8 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     <div class="sec-head">
       <div class="t">
         <p class="kicker">4-Day Route</p>
-        <h2>숙소는 한 곳, 하루에 관문 하나</h2>
-        <p class="desc">가나자와 한 곳에 머물며 매일 관문 하나를 엽니다. 도시를 옮겨 다니지 않고, 도야마는 전세버스로 당일에 다녀옵니다.</p>
+        <h2>가나자와에 머물며, 하루에 관문 하나</h2>
+        <p class="desc">3박 모두 가나자와에 머물며 매일 관문 하나를 엽니다. 도시를 옮겨 다니지 않고, JAIST와 도야마는 전세버스로 당일에 다녀옵니다. 모든 일정은 상황에 따라 바뀔 수 있습니다.</p>
       </div>
     </div>
     <div class="days">
@@ -832,22 +841,24 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <h3>가나자와, 지역과 창업을 잇다</h3>
         <ul>
           <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">07:30</b>인천 출발 → 09:15 고마쓰 도착 <span class="tbd">운항 확인 중</span></span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:00</b>CLL(金沢未来のまち創造館) 거점 투어·운영 모델 소개 <span class="tbd">협의 중</span></span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">14:00</b>지자체·대학·기업 라운드테이블</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">15:30</b>숙소 체크인·휴식</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">18:30</b>크로스웨이 네트워킹 디너</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:00</b>CLL(金沢未来のまち創造館) 시설 견학·활동 소개 <span class="tbd">사전 미팅 후 확정</span></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:45</b>학생 팀 발표(영어)·현장 강평</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">14:45</b>지역 창업가·기업 네트워킹</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">15:45</b>겐로쿠엔·오미초 시장 탐방, 숙소 체크인</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">18:30</b>크로스웨이 네트워킹 디너 · 이치노쿠라(오미초 시장 2층)</span></li>
         </ul>
         <div class="foot"><span class="place"><svg class="i"><use href="#i-pin"/></svg>가나자와 · CLL</span><span class="gtag">Launchway</span></div>
       </article>
       <article class="day">
         <div class="top"><span class="dn">DAY 2<small>1. 28. 목</small></span><span class="gt">GATE 02 · RESEARCH</span></div>
-        <h3>JAIST에서 연구의 문을 두드리다</h3>
+        <h3>JAIST와 하루 종일, 공동심포지엄</h3>
         <ul>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">09:15</b>겐로쿠엔·오미초 시장 일대 지역 활성화 탐방</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:00</b>JAIST 바이오메디컬 DX 연구거점(eMEDX) 브리핑 <span class="tbd">협의 중</span></span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">14:30</b>바이오·의료 연구실 투어</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">16:00</b>앵커기업 공동연구·기술이전 1:1 상담 · 학생 연구실 탐방</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">18:30</b>저녁 식사·일일 리뷰</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">08:30</b>숙소 출발 → JAIST(노미), 전세버스</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">09:30</b>전체 세션: 개회, eMEDX 소개, 사업단·단국대병원 발표, 학생 팀 연구 발표(영어) <span class="tbd">세부 프로그램 협의 중</span></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">12:00</b>점심·네트워킹</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:00</b>투트랙 분과: 제약바이오 / 의료기기·AI 연구 소개·연구실 견학</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">15:00</b>앵커기업 공동연구·기술이전 1:1 상담 · 학생 연구실 탐방</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">16:30</b>종합 토론·폐회, 가나자와 복귀</span></li>
         </ul>
         <div class="foot"><span class="place"><svg class="i"><use href="#i-pin"/></svg>노미 · JAIST</span><span class="gtag">Bridgeway</span><span class="gtag">Pathway</span></div>
       </article>
@@ -855,12 +866,13 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <div class="top"><span class="dn">DAY 3<small>1. 29. 금</small></span><span class="gt">GATE 03 · INDUSTRY</span></div>
         <h3>일본 제약 1번지, 도야마</h3>
         <ul>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">08:30</b>숙소 출발 → 도야마, 전세버스 약 1시간</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">10:00</b>도야마현 후생부 제약 산업·인재 정책 브리핑 <span class="tbd">협의 중</span></span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:30</b>약사총합연구개발센터 견학·의견 교환</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">16:30</b>신슈대 의학부 부속병원 온라인 세션 <span class="tbd">협의 중</span></span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">17:40</b>기관별 후속 협력 과제 정리 · 학생 팀 리서치 발표</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">19:00</b>마무리 만찬</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">08:00</b>숙소 출발 → 도야마, 전세버스</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">09:30</b>도야마시 유리미술관 탐방</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">11:00</b>이케다야 야스베 상점(池田屋安兵衛商店) 견학</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">11:30</b>점심 · 万さく 呉羽店(구레하)</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">13:30</b>도야마현 약사종합연구개발센터: 센터 소개·시설 견학(2개 조), 컨소시엄 설명·의견 교환 <span class="tbd">시간 회신 대기</span></span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">15:30</b>가나자와 숙소 복귀, 휴식</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b class="tm">18:00</b>마무리 만찬 · 이치노쿠라(오미초 시장)</span></li>
         </ul>
         <div class="foot"><span class="place"><svg class="i"><use href="#i-pin"/></svg>도야마 · 가나자와</span><span class="gtag">Rootway</span><span class="gtag">Pathway</span></div>
       </article>
@@ -876,11 +888,44 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       </article>
     </div>
     <div class="basecamp">
-      <div><span class="k">BASE</span><span class="v">가나자와 한 곳에서 숙박<small>디자인 호텔 SOKI KANAZAWA <span class="tbd">예정</span> · <a href="#stay">숙소 보기</a></small></span></div>
-      <div><span class="k">MOVE</span><span class="v">도시 간 이동은 도야마 왕복뿐<small>가나자와–도야마 전세버스 약 1시간</small></span></div>
+      <div><span class="k">BASE</span><span class="v">가나자와에서 3박<small>미쓰이 가든 호텔 가나자와 · 御宿 野乃 金沢 · <a href="#stay">숙소 보기</a></small></span></div>
+      <div><span class="k">MOVE</span><span class="v">JAIST·도야마는 당일 왕복<small>공항·JAIST·도야마 모두 전세버스</small></span></div>
       <div><span class="k">FLIGHT</span><span class="v">인천 ⇄ 고마쓰<small>동계 운항 일정 확인 후 안내 <span class="tbd">확인 중</span></small></span></div>
     </div>
-    <p class="note-ref">기관 방문은 협의 중이며, 일정과 순서는 바뀔 수 있습니다. 확정된 일정은 참가가 확정된 분께 따로 안내합니다.</p>
+    <p class="note-ref">모든 일정은 방문 기관 사정과 현지 날씨·교통 등 상황에 따라 바뀔 수 있습니다. 바뀐 내용은 참가자께 따로 안내합니다.</p>
+  </div>
+</section>
+
+<!-- ============ STUDENT ASSIGNMENT ============ -->
+<section class="sec" id="student">
+  <div class="wrap apply-grid">
+    <div>
+      <div class="sec-head">
+        <div class="t">
+          <p class="kicker">Student Assignment</p>
+          <h2>학생 탐사대 사전과제: 영어 팀 발표</h2>
+          <p class="desc">바이오워케이션챌린지①의 팀 주제를 발전시켜 CLL과 JAIST에서 영어로 발표합니다. 같은 자료로 두 번 발표하되, 자리마다 강조할 점이 다릅니다.</p>
+        </div>
+      </div>
+      <dl class="info">
+        <dt>1. 27.(수) CLL</dt><dd><b>팀 발표·현장 강평</b> · CLL 관계자와 지역 창업가·기업 앞에서, 아이디어의 사업화·창업 가능성을 강조합니다.</dd>
+        <dt>1. 28.(목) JAIST</dt><dd><b>공동심포지엄 전체 세션 발표</b> · JAIST 교수·대학원생과 동행 기관 앞에서, 문제의 근거·AI 활용·연구 계획을 강조합니다.</dd>
+        <dt>발표 형식</dt><dd>팀별 영어 발표, 영어 슬라이드(16:9, PPT 또는 PDF) · 팀원 모두 나누어 발표 · 팀당 발표 시간 <span class="tbd">추후 안내</span></dd>
+        <dt>슬라이드 구성</dt><dd>팀 소개 → 문제 정의 → 근거 → 해결 아이디어·AI 활용 → 챌린지① 이후 보완한 점 → 기대 효과·다음 단계 → 일본 측에 묻고 싶은 질문(8~10장 권장)</dd>
+        <dt>제출 일정</dt><dd>초안 <b>1. 15.(금)</b> → 피드백 1. 19.(화)까지 → 최종본·영어 대본 <b>1. 22.(금)</b> → 온라인 리허설 1. 23.–25.</dd>
+      </dl>
+    </div>
+    <aside class="apply-card" aria-labelledby="stuCardTitle">
+      <h3 id="stuCardTitle">발표자료 제출</h3>
+      <p>팀 대표 1명이 제출 설문에서 파일을 올려 주세요. 초안과 최종본 모두 같은 설문으로 내고, 첫 문항에서 '초안' 또는 '최종'을 고르면 됩니다.</p>
+      <ul>
+        <li><svg class="i"><use href="#i-check"/></svg>팀명과 팀원별 발표 분담</li>
+        <li><svg class="i"><use href="#i-check"/></svg>발표 제목과 영문 요약(3~4문장)</li>
+        <li><svg class="i"><use href="#i-check"/></svg>발표자료 파일, 최종 때 영어 대본</li>
+      </ul>
+      <a class="btn btn-cyan" href="https://forms.gle/NAAiHP5ZkxqmE8z17" target="_blank" rel="noopener">발표자료 제출하기<svg class="i"><use href="#i-arrow"/></svg></a>
+      <p class="fine">파일을 올리려면 구글 계정 로그인이 필요합니다. 어려우면 kid@dankook.ac.kr로 보내 주세요.</p>
+    </aside>
   </div>
 </section>
 
@@ -892,19 +937,19 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <div class="t">
           <p class="kicker">Base Camp · Stay</p>
           <h2>머무는 곳도 탐사의 일부입니다</h2>
-          <p class="desc">숙소로 검토하고 있는 SOKI KANAZAWA는 가나자와의 공예와 소재로 지은 디자인 호텔입니다. 'SO'는 꾸밈없음, 'KI'는 그릇이라는 뜻처럼, 나무·돌·흙·철을 그대로 드러낸 공간에서 하루의 관문을 정리합니다.</p>
+          <p class="desc">사업단장과 앵커기업 재직자는 미쓰이 가든 호텔 가나자와, 대학 교직원과 학생은 御宿 野乃 金沢(온야도 노노 가나자와)에 머뭅니다. 두 숙소 모두 오미초 시장 가까이에 있습니다.</p>
         </div>
       </div>
       <ul class="stay-feat">
-        <li><span class="k">CRAFT</span><b>가나자와의 손기술을 담은 공간</b><span class="t">가나자와 전통 기법 아라이다시로 마감한 바닥, 가가 고사이(加賀五彩) 다섯 색을 쓴 실내</span></li>
-        <li><span class="k">BATH</span><b>가가 온천을 본뜬 1층 대욕장</b><span class="t">도야마 당일 왕복을 마친 저녁, 온천식 대욕장에서 쉬어 갑니다</span></li>
-        <li><span class="k">LOCATION</span><b>오미초 시장 바로 옆</b><span class="t">가나자와역에서 걸어서 15분 안팎, 버스정류장까지 1분</span></li>
-        <li><span class="k">AWARD</span><b>iF 디자인 어워드 · A' 디자인 어워드 수상</b><span class="t">인테리어 DAIKEI MILLS, 기획·운영 UDS. 8층 건물에 객실 130실</span></li>
+        <li><span class="k">HOTEL 1</span><b>미쓰이 가든 호텔 가나자와 · 사업단장·앵커기업 재직자</b><span class="t">꼭대기 층 대욕장에서 가나자와성 공원이 내려다보이고, 로비는 전통 공예와 현대미술로 꾸몄습니다. 2018년 문을 열었습니다</span></li>
+        <li><span class="k">HOTEL 2</span><b>御宿 野乃 金沢 · 대학 교직원·학생</b><span class="t">도미인 체인의 천연온천 호텔. 13층 천연온천 대욕장과 사우나가 있고, 밤에는 야식 소바를 냅니다</span></li>
+        <li><span class="k">LOCATION</span><b>두 숙소 모두 오미초 시장 근처</b><span class="t">미쓰이 가든은 가미쓰쓰미마치, 노노는 시모쓰쓰미마치에 있습니다. 노노는 무사시가쓰지·오미초 시장 버스정류장에서 걸어서 2분</span></li>
+        <li><span class="k">DINNER</span><b>첫날·셋째 날 저녁은 이치노쿠라(市の蔵)</b><span class="t">숙소에서 걸어서 5분 안팎, 오미초 시장 2층의 향토요리 식당</span></li>
       </ul>
-      <p class="stay-meta">참가자 전원 1인 1실 · 숙박 확정 <span class="tbd">예정</span> · 출처: UDS Hotels 공식 사이트, iF Design, A' Design Award</p>
+      <p class="stay-meta">객실 배정은 참가자께 따로 안내합니다 · 출처: 三井ガーデンホテル金沢·御宿 野乃 金沢 숙박 안내(KNT, じゃらんnet)</p>
     </div>
     <div class="stay-ph">
-      <figure class="ph" data-photo="hotel1" data-alt="SOKI KANAZAWA 외관">
+      <figure class="ph" data-photo="mitsui" data-alt="미쓰이 가든 호텔 가나자와">
         <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-snow="24">
           <path class="l f" d="M120 44 H290 V250 H120 Z"/>
           <path class="l d" d="M120 76 H290 M120 100 H290 M120 124 H290 M120 148 H290 M120 172 H290 M120 196 H290"/>
@@ -919,35 +964,9 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <path class="l d" d="M0 250 H400"/>
         </svg>
         <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">BASE CAMP · FUKUROMACHI</span><span class="cap">SOKI KANAZAWA</span><span class="sub">오미초 시장 옆, 3박을 머무는 베이스캠프</span></figcaption>
+        <figcaption><span class="no">HOTEL 1 · KAMITSUTSUMI</span><span class="cap">미쓰이 가든 호텔 가나자와</span><span class="sub">사업단장·앵커기업 재직자 숙소</span></figcaption>
       </figure>
-      <figure class="ph" data-photo="hotel4" data-alt="SOKI KANAZAWA 1층 공용 공간">
-        <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">LOBBY</span><span class="cap">나무와 빛으로 채운 1층</span></figcaption>
-      </figure>
-      <figure class="ph" data-photo="hotel5" data-alt="SOKI KANAZAWA 쪽빛 벽의 라운지">
-        <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">LOUNGE</span><span class="cap">쪽빛 벽과 공예 오브제</span></figcaption>
-      </figure>
-      <figure class="ph" data-photo="hotel2" data-alt="SOKI KANAZAWA 객실">
-        <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path class="l d" style="stroke-dasharray:2 6" d="M40 30 V226 M80 30 V226 M120 30 V226 M160 30 V226 M200 30 V226 M240 30 V226 M280 30 V226"/>
-          <path class="l f" d="M300 54 H372 V170 H300 Z"/>
-          <path class="l" d="M336 54 V170 M300 112 H372"/>
-          <path class="l f" d="M84 136 H286 V172 H84 Z"/>
-          <path class="l f" d="M76 172 H294 V214 H76 Z"/>
-          <path class="l" d="M84 214 V226 M286 214 V226"/>
-          <rect class="l" x="100" y="150" width="76" height="18" rx="9"/>
-          <rect class="l" x="194" y="150" width="76" height="18" rx="9"/>
-          <path class="l c" style="stroke-width:6;stroke-linecap:butt" d="M76 196 H294"/>
-          <path class="l" d="M50 226 V150"/>
-          <path class="l f" d="M36 150 H64 L58 126 H42 Z"/>
-          <path class="l d" d="M0 226 H400"/>
-        </svg>
-        <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">ROOM</span><span class="cap">군더더기 없이 정돈된 객실</span></figcaption>
-      </figure>
-      <figure class="ph" data-photo="hotel3" data-alt="SOKI KANAZAWA 대욕장">
+      <figure class="ph" data-photo="nono" data-alt="御宿 野乃 金沢">
         <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path class="l d" d="M0 60 H400 M0 100 H400 M0 140 H400 M60 20 V180 M140 20 V180 M220 20 V180 M300 20 V180 M380 20 V180"/>
           <path class="l f" d="M70 186 H330 V250 H70 Z"/>
@@ -959,7 +978,11 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <path class="l d" d="M0 262 H400"/>
         </svg>
         <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-        <figcaption><span class="no">PUBLIC BATH</span><span class="cap">가가 온천을 본뜬 대욕장</span></figcaption>
+        <figcaption><span class="no">HOTEL 2 · SHIMOTSUTSUMI</span><span class="cap">御宿 野乃 金沢</span></figcaption>
+      </figure>
+      <figure class="ph" data-photo="omicho" data-alt="가나자와 오미초 시장">
+        <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
+        <figcaption><span class="no">NEARBY</span><span class="cap">오미초 시장</span></figcaption>
       </figure>
     </div>
   </div>
@@ -971,8 +994,8 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     <div class="sec-head">
       <div class="t">
         <p class="kicker">Exploration Sites</p>
-        <h2>세 개의 관문, 하나의 온라인 연결</h2>
-        <p class="desc">창업, 연구, 산업이 각각 강한 곳을 골랐습니다. 의료기기 공동개발로 이름난 신슈대는 이동 부담을 줄이려고 온라인으로 연결합니다.</p>
+        <h2>세 개의 관문</h2>
+        <p class="desc">창업, 연구, 산업이 각각 강한 곳을 골랐습니다. 하루에 한 곳씩 깊게 만납니다.</p>
       </div>
     </div>
     <div class="sites">
@@ -996,7 +1019,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <span class="where">ISHIKAWA · KANAZAWA <span class="tbd">협의 중</span></span>
           <h3>CLL · 金沢未来のまち創造館<small>민관협력 창업·혁신 거점</small></h3>
           <span class="num">2021<small>폐교를 고쳐 문을 연 해</small></span>
-          <p>옛 초등학교를 고친 건물에서 창업 멘토링, 액셀러레이터, 지역 제조기업 교류를 운영합니다. 지자체·대학·기업이 함께 쓰는 거점의 운영 방식을 라운드테이블에서 듣습니다.</p>
+          <p>옛 초등학교를 고친 건물에서 창업 멘토링, 액셀러레이터, 지역 제조기업 교류를 운영합니다. 거점의 운영 방식을 듣고, 학생 팀 발표에 현장 강평을 받습니다.</p>
           <span class="day-link">DAY 1 · GATE 01 LAUNCH</span>
         </div>
       </article>
@@ -1015,15 +1038,15 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <figcaption><span class="no">DAY 2 · NOMI</span><span class="cap">JAIST 캠퍼스</span></figcaption>
         </figure>
         <div class="sb">
-          <span class="where">ISHIKAWA · NOMI <span class="tbd">협의 중</span></span>
+          <span class="where">ISHIKAWA · NOMI <span class="tbd">세부 프로그램 협의 중</span></span>
           <h3>JAIST<small>북륙첨단과학기술대학원대학</small></h3>
           <span class="num">eMEDX<small>바이오메디컬 DX 연구거점</small></span>
-          <p>신약개발 플랫폼, 조기진단, 재생의료 소재를 소재과학과 데이터과학으로 연구하는 거점이 있습니다. 핵산의약, 약물전달, 혈액분석 칩처럼 제약과 의료기기 양쪽의 연구실을 만나고 공동연구 접점을 찾습니다.</p>
+          <p>신약개발 플랫폼, 조기진단, 재생의료 소재를 소재과학과 데이터과학으로 연구하는 거점이 있습니다. 핵산의약, 약물전달, 혈액분석 칩처럼 제약과 의료기기 양쪽의 연구실을 만나고 공동연구 접점을 찾습니다. 1월 28일에는 JAIST와 하루 동안 공동심포지엄을 엽니다.</p>
           <span class="day-link">DAY 2 · GATE 02 RESEARCH</span>
         </div>
       </article>
-      <article class="site">
-        <figure class="ph" data-photo="toyama" data-alt="도야마현 약사총합연구개발센터">
+      <article class="site wide">
+        <figure class="ph" data-photo="toyama" data-alt="도야마현 약사종합연구개발센터">
           <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <path class="l c d" d="M315.6 61 L315.6 79 L300 88 L284.4 79 L284.4 61 L300 52 Z M346.8 61 L346.8 79 L331.2 88 L315.6 79 L315.6 61 L331.2 52 Z M331.2 88 L331.2 106 L315.6 115 L300 106 L300 88 L315.6 79 Z"/>
             <rect class="l f" x="70" y="118" width="74" height="30" rx="15" transform="rotate(-25 107 133)"/>
@@ -1041,39 +1064,15 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <figcaption><span class="no">DAY 3 · TOYAMA</span><span class="cap">도야마현 제약 클러스터</span></figcaption>
         </figure>
         <div class="sb">
-          <span class="where">TOYAMA <span class="tbd">협의 중</span></span>
-          <h3>도야마현 제약 클러스터<small>약사총합연구개발센터 등</small></h3>
+          <span class="where">TOYAMA · IMIZU <span class="tbd">시간 회신 대기</span></span>
+          <h3>도야마현 제약 클러스터<small>도야마현 약사종합연구개발센터</small></h3>
           <span class="num">6,335억 엔<small>2024년 의약품 생산액</small></span>
-          <p>인구당 의약품 생산액, 제조소 수, 종사자 수가 모두 일본 1위인 지역입니다. 고등학교 제약 학과부터 재직자 연수까지 이어지는 인재 양성 체계와 산·관·학 협력 방식을 직접 봅니다.</p>
+          <p>인구당 의약품 생산액, 제조소 수, 종사자 수가 모두 일본 1위인 지역입니다. 약사종합연구개발센터에서 시설을 견학하고(2개 조), 인재양성 중심의 컨소시엄 설명을 듣고 의견을 나눕니다. 오전에는 도야마시 유리미술관과 이케다야 야스베 상점을 둘러봅니다.</p>
           <span class="day-link">DAY 3 · GATE 03 INDUSTRY</span>
         </div>
       </article>
-      <article class="site online">
-        <figure class="ph" data-photo="shinshu" data-alt="신슈대학 의학부 부속병원 수술실 견학">
-          <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path class="l d" d="M0 186 L70 128 L110 158 L170 98 L230 148 L280 112 L340 158 L400 128"/>
-            <path class="l f" d="M110 92 H290 A6 6 0 0 1 296 98 V206 H104 V98 A6 6 0 0 1 110 92 Z"/>
-            <path class="l" d="M84 214 H316 L304 226 H96 Z"/>
-            <path class="l d" d="M118 104 H196 V148 H118 Z M204 104 H282 V148 H204 Z M118 154 H196 V198 H118 Z M204 154 H282 V198 H204 Z"/>
-            <circle class="l" cx="157" cy="120" r="7"/><path class="l" d="M145 140 C147 132 167 132 169 140"/>
-            <circle class="l" cx="243" cy="120" r="7"/><path class="l" d="M231 140 C233 132 253 132 255 140"/>
-            <circle class="l" cx="157" cy="170" r="7"/><path class="l" d="M145 190 C147 182 167 182 169 190"/>
-            <path class="l c" style="stroke-width:3" d="M243 164 V188 M231 176 H255"/>
-            <circle class="cf" cx="284" cy="99" r="3"/>
-          </svg>
-          <span class="slot"><svg class="i"><use href="#i-camera"/></svg>사진 교체 예정</span>
-          <figcaption><span class="no">DAY 3 · ONLINE</span><span class="cap">병원 현장에서 출발하는 의료기기 개발</span></figcaption>
-        </figure>
-        <div class="sb">
-          <span class="where">NAGANO · MATSUMOTO · ONLINE <span class="tbd">협의 중</span></span>
-          <h3>신슈대학 의학부 부속병원<small>의료기기 공동개발 모델</small></h3>
-          <span class="num">22건<small>성과사례집 2026 수록</small></span>
-          <p>병원 의료진의 현장 니즈를 지역 기업 기술과 연결해 의료기기를 만들어 왔습니다. 치과 임플란트와 치과용 CT 사례도 있어 의료기기 앵커기업에 특히 도움이 됩니다.</p>
-          <span class="day-link">DAY 3 · 온라인 세션</span>
-        </div>
-      </article>
     </div>
-    <p class="note-ref">출처: 富山県 「くすりの富山県」(2026.5), 信州大学 「医療機器等成果事例集 2026」, JAIST 연구거점 소개 자료.</p>
+    <p class="note-ref">출처: 富山県 「くすりの富山県」(2026.5), JAIST 연구거점 소개 자료.</p>
   </div>
 </section>
 
@@ -1140,11 +1139,11 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       </div>
     </div>
     <div class="plan">
-      <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-bed"/></svg></span><span class="k">STAY</span><h3>가나자와 한 곳에서 숙박</h3><p>오미초 시장 옆 디자인 호텔 SOKI KANAZAWA(후쿠로마치) 숙박을 검토하고 있습니다. <a href="#stay">숙소 보기</a> <span class="tbd">예정</span></p></div>
+      <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-bed"/></svg></span><span class="k">STAY</span><h3>가나자와에서 3박</h3><p>사업단장·앵커기업 재직자는 미쓰이 가든 호텔 가나자와, 대학 교직원·학생은 御宿 野乃 金沢에 머뭅니다. <a href="#stay">숙소 보기</a></p></div>
       <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-plane"/></svg></span><span class="k">FLIGHT</span><h3>인천 ⇄ 고마쓰</h3><p>고마쓰공항으로 들어가고 나옵니다. 동계 운항 시간을 확인하고 있습니다. <span class="tbd">확인 중</span></p></div>
       <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-bus"/></svg></span><span class="k">MOVE</span><h3>현지 이동</h3><p>공항·JAIST·도야마 모두 전세버스로 이동합니다. 가나자와에서 도야마까지는 약 1시간 걸립니다.</p></div>
       <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-snow"/></svg></span><span class="k">WEATHER</span><h3>1월 호쿠리쿠 날씨</h3><p>눈과 비가 잦은 때입니다. 방수 신발과 따뜻한 겉옷을 챙겨 주세요.</p></div>
-      <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span><span class="k">LANGUAGE</span><h3>한국어로 진행</h3><p>현장 설명과 미팅은 통역을 준비합니다. 일본어를 몰라도 괜찮습니다. <span class="tbd">통역 범위 추후 안내</span></p></div>
+      <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-lang"/></svg></span><span class="k">LANGUAGE</span><h3>한국어로 진행</h3><p>통역 2명이 동행해 현장 설명과 미팅을 돕습니다. 일본어를 몰라도 괜찮습니다. 학생 팀 발표만 영어로 합니다.</p></div>
       <div class="pl"><span class="pi" aria-hidden="true"><svg class="i"><use href="#i-doc"/></svg></span><span class="k">PAPERWORK</span><h3>출장 처리</h3><p>소속 기관 출장 처리에 필요한 안내 공문과 일정표를 보내 드립니다. <span class="tbd">발송 방식 추후 안내</span></p></div>
     </div>
   </div>
@@ -1160,8 +1159,8 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       </div>
     </div>
     <ol class="flow">
-      <li class="now"><span class="no">STEP 1</span><h3>참가자 추천·선발</h3><p>기관별 추천과 바이오워케이션챌린지① 우수학생 선발로 38명을 정합니다.</p><div class="meta"><span class="st now">12. 10. 추천 마감</span></div></li>
-      <li><span class="no">STEP 2</span><h3>명단 확정·사전 설명회</h3><p>참가자 명단을 확정하고, 온라인 설명회에서 방문처별 질문을 다듬습니다.</p><div class="meta"><span class="st">2027년 1월 중순</span></div></li>
+      <li><span class="no">STEP 1</span><h3>참가자 추천·선발</h3><p>기관별 추천과 바이오워케이션챌린지① 우수학생 선발로 38명을 정합니다.</p><div class="meta"><span class="st">12. 10. 추천 마감</span></div></li>
+      <li class="now"><span class="no">STEP 2</span><h3>명단 확정·사전과제</h3><p>참가자 명단을 확정하고, 학생은 영어 팀 발표자료를 제출합니다. 온라인 설명회에서 방문처별 질문을 다듬습니다.</p><div class="meta"><span class="st now">1. 15. 초안 · 1. 22. 최종</span></div></li>
       <li><span class="no">STEP 3</span><h3>탐사</h3><p>가나자와, JAIST, 도야마에서 관문을 하나씩 엽니다.</p><div class="meta"><span class="st">2027. 1. 27.–30.</span></div></li>
       <li><span class="no">STEP 4</span><h3>결과보고·성과공유회</h3><p>방문처별 인사이트 리포트를 공유하고, 학생은 결과보고서를 내고 성과공유회에서 발표합니다.</p><div class="meta"><span class="st">2027년 2월 중</span></div></li>
     </ol>
@@ -1180,11 +1179,13 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
       </div>
       <dl class="info">
         <dt>대상</dt><dd><b>앵커기업 재직자 8명 · 참여대학 교직원 8명 · 주관대학 관계자 8명 · 참여대학 재학생 14명</b></dd>
-        <dt>일정</dt><dd>2027. 1. 27.(수) ~ 1. 30.(토), 3박 4일</dd>
+        <dt>일정</dt><dd>2027. 1. 27.(수) ~ 1. 30.(토), 3박 4일 · 모든 일정은 상황에 따라 바뀔 수 있습니다</dd>
         <dt>참가 인원</dt><dd>총 38명</dd>
         <dt>참가자 선정</dt><dd>기관별 추천(2026. 12. 10.(목)까지) · 학생은 바이오워케이션챌린지①(11. 20.–21.) 우수학생 선발</dd>
         <dt>사전 설명회</dt><dd>2027년 1월 중순, 온라인 <span class="tbd">날짜 추후 안내</span></dd>
-        <dt>비용</dt><dd>항공·숙박(전원 1인 1실)·식사·현지 이동·통역은 사업단이 부담합니다.</dd>
+        <dt>학생 사전과제</dt><dd>영어 팀 발표자료 · 초안 1. 15.(금) · 최종 1. 22.(금) · <a href="#student">안내 보기</a></dd>
+        <dt>숙소</dt><dd>사업단장·앵커기업 재직자: 미쓰이 가든 호텔 가나자와 · 대학 교직원·학생: 御宿 野乃 金沢</dd>
+        <dt>비용</dt><dd>항공·숙박·식사·현지 이동·통역(2명 동행)은 사업단이 부담합니다.</dd>
         <dt>준비물</dt><dd><b>유효한 여권</b>, 명함, 1:1 미팅용 기관 소개 자료</dd>
         <dt>문의</dt><dd>kid@dankook.ac.kr · 041-550-1687</dd>
       </dl>
@@ -1212,11 +1213,11 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
         <p class="desc">답이 없는 질문은 사업단 이메일(kid@dankook.ac.kr)이나 전화(041-550-1687)로 문의해 주세요.</p>
       </div>
     </div>
-    <details class="qa"><summary><span class="q">Q</span>일정의 일부만 참여할 수 있나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>전 일정(3박 4일) 참여를 원칙으로 합니다. 부득이한 사정이 있으면 소속 기관을 통해 사업단과 미리 협의해 주세요.</p></div></details>
-    <details class="qa"><summary><span class="q">Q</span>비용은 어떻게 되나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>항공·숙박(전원 1인 1실)·식사·현지 이동·통역 등 연수 경비는 사업단이 부담합니다. 출장 처리에 필요한 안내 공문과 일정표도 함께 보내 드립니다.</p></div></details>
-    <details class="qa"><summary><span class="q">Q</span>일본어나 영어를 해야 하나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>아니요. 프로그램은 한국어로 진행하고, 현장 설명과 미팅에는 통역을 준비합니다.</p></div></details>
+    <details class="qa"><summary><span class="q">Q</span>일정의 일부만 참여할 수 있나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>전 일정(3박 4일) 참여를 원칙으로 합니다. 부득이한 사정이 있으면 소속 기관을 통해 사업단과 미리 협의해 주세요. 모든 일정은 방문 기관 사정과 현지 상황에 따라 바뀔 수 있습니다.</p></div></details>
+    <details class="qa"><summary><span class="q">Q</span>비용은 어떻게 되나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>항공·숙박·식사·현지 이동·통역 등 연수 경비는 사업단이 부담합니다. 출장 처리에 필요한 안내 공문과 일정표도 함께 보내 드립니다.</p></div></details>
+    <details class="qa"><summary><span class="q">Q</span>일본어나 영어를 해야 하나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>아니요. 프로그램은 한국어로 진행하고, 통역 2명이 동행해 현장 설명과 미팅을 돕습니다. 학생 팀 발표만 영어로 합니다.</p></div></details>
     <details class="qa"><summary><span class="q">Q</span>우리 기관만의 미팅을 요청할 수 있나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>참가자 등록 때 '현지에서 묻고 싶은 질문' 칸에 원하는 미팅 상대와 주제를 적어 주세요. 현지 기관과 협의해 1:1 미팅을 잡아 봅니다.</p></div></details>
-    <details class="qa"><summary><span class="q">Q</span>학생도 함께 가나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>네. 11월 바이오워케이션챌린지①에서 선발한 우수학생 14명이 함께합니다. 학생은 JAIST 연구실 탐방과 팀 리서치 발표에 참여하고, 귀국 후 결과보고서를 내고 2월 성과공유회에서 발표합니다.</p></div></details>
+    <details class="qa"><summary><span class="q">Q</span>학생도 함께 가나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>네. 11월 바이오워케이션챌린지①에서 선발한 우수학생 14명이 함께합니다. 학생은 1월 27일 CLL과 1월 28일 JAIST에서 영어 팀 발표를 하고 JAIST 연구실도 탐방합니다. 발표자료는 사전과제로 제출 설문을 통해 냅니다(초안 1. 15., 최종 1. 22.). 귀국 후 결과보고서를 내고 2월 성과공유회에서 발표합니다.</p></div></details>
     <details class="qa"><summary><span class="q">Q</span>여권 말고 준비할 것이 있나요?<svg class="i chev"><use href="#i-chev"/></svg></summary><div class="a"><p>출국일 기준으로 유효한 여권이 있어야 합니다. 1:1 미팅이 있는 분은 명함과 기관 소개 자료를 챙겨 주세요. 나머지 준비 사항은 참가가 확정된 뒤 안내합니다.</p></div></details>
   </div>
 </section>
@@ -1231,6 +1232,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
     <div class="cta-row">
       <a class="btn btn-cyan" href="#route">일정 보기</a>
       <a class="btn btn-line" href="#plan">출장 준비</a>
+      <a class="btn btn-line" href="https://forms.gle/NAAiHP5ZkxqmE8z17" target="_blank" rel="noopener">학생 발표자료 제출</a>
     </div>
   </div>
 </section>
@@ -1249,6 +1251,7 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <li><a href="#who">참가 대상</a></li>
           <li><a href="#included">포함 사항</a></li>
           <li><a href="#route">일정</a></li>
+          <li><a href="#student">학생 사전과제</a></li>
           <li><a href="#stay">숙소</a></li>
           <li><a href="#sites">탐사 거점</a></li>
           <li><a href="#plan">출장 준비</a></li>
@@ -1303,7 +1306,6 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
           <label><input type="checkbox" name="sessions" value="JAIST 연구실·공동연구"><span>JAIST 연구실·공동연구</span></label>
           <label><input type="checkbox" name="sessions" value="도야마 제약 클러스터"><span>도야마 제약 클러스터</span></label>
           <label><input type="checkbox" name="sessions" value="CLL 창업·지역연계"><span>CLL 창업·지역연계</span></label>
-          <label><input type="checkbox" name="sessions" value="신슈대 의료기기(온라인)"><span>신슈대 의료기기(온라인)</span></label>
           <label><input type="checkbox" name="sessions" value="기관 1:1 미팅"><span>기관 1:1 미팅</span></label>
         </div>
       </fieldset>
@@ -1373,16 +1375,10 @@ fieldset.fld legend{padding:0;margin-bottom:6px}
      사진 파일을 crossway/assets/photos/ 에 올리고 src와 credit(저작자·라이선스)을 채우면 일러스트 대신 사진이 나옵니다.
      contain: true 는 자르지 않고 원본 비율 그대로 보여 줍니다(변경 금지 라이선스용). */
   const COMMONS = '사진: Wikimedia Commons';
-  const SOKI = '사진: SOKI KANAZAWA';
   const PHOTOS = {
     tsuzumi:    { src: '/crossway/assets/photos/tsuzumi.jpg', credit: COMMONS },
     alps:       { src: '/crossway/assets/photos/alps.jpg', credit: COMMONS },
     yukitsuri:  { src: '/crossway/assets/photos/kenrokuen.jpg', credit: COMMONS, pos: '50% 40%' },
-    hotel1:     { src: '/crossway/assets/photos/soki-exterior.jpg', credit: SOKI },
-    hotel2:     { src: '/crossway/assets/photos/soki-room.jpg', credit: SOKI },
-    hotel3:     { src: '/crossway/assets/photos/soki-bath.jpg', credit: SOKI },
-    hotel4:     { src: '/crossway/assets/photos/soki-lobby.jpg', credit: SOKI },
-    hotel5:     { src: '/crossway/assets/photos/soki-lounge.jpg', credit: SOKI },
     omicho:     { src: '/crossway/assets/photos/omicho.jpg', credit: COMMONS },
     jaist:      { src: '/crossway/assets/photos/jaist.jpg', credit: COMMONS, pos: '50% 62%' },
     toyama:     { src: '/crossway/assets/photos/toyama-cluster.jpg', credit: '', pos: '50% 45%' },
